@@ -1,0 +1,94 @@
+# OSysMob
+
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
+An open-source Android home screen for working professionals. The goal is a phone that reshapes itself around your
+day, understands plain language, and keeps that intelligence on the device.
+
+OSysMob is a normal Android app that takes over the Home button. It needs no root and no flashing, and every app you
+already use keeps working.
+
+> **Status: early development.** Today OSysMob can become your home screen. It has no app drawer yet, so set it as your
+> home screen only on an emulator or a spare phone.
+
+## Features
+
+| Feature | What it does | Status |
+| --- | --- | --- |
+| Home screen | Opens when you press Home and guides you through setup | Available |
+| App drawer and search | Finds and opens any installed app | Next |
+| Theme editor | Changes color, shape and density live | Planned |
+| Home pages and gestures | Swipeable pages with a clock, dock and one-handed gestures | Planned |
+| Work Modes | Deep Focus, Meetings, Commute and Off-duty change the whole phone | Planned |
+| Day Rail | Shows today's calendar as a timeline with a "now" marker | Planned |
+| Notification digest | Holds noise and lets important people through | Planned |
+| Command bar | Turns plain language into actions, on the device | Planned |
+
+The [roadmap](docs/ROADMAP.md) lists the order and the test each step must pass.
+
+## Build and install
+
+You need:
+
+- JDK 21 or newer
+- The Android SDK with platform 36, with `ANDROID_HOME` pointing to it
+- An emulator or phone with Android 8.0 or newer. On a phone, turn on **Developer options > USB debugging**.
+
+Clone the repository, open a terminal in its folder, and run:
+
+```sh
+./gradlew :app:installDebug
+```
+
+On Windows PowerShell, use `.\gradlew` instead of `./gradlew`.
+
+Open **OSysMob**, tap **Choose home app**, and select OSysMob. Press Home to check that it opens.
+
+### Go back to your old home screen
+
+Open **Settings > Apps > Default apps > Home app** and choose your previous launcher. If you cannot reach Settings, run:
+
+```sh
+adb shell am start -a android.settings.HOME_SETTINGS
+```
+
+Uninstalling also restores the previous launcher: `adb uninstall com.osysmob`.
+
+## Test
+
+```sh
+./gradlew verify
+```
+
+This one command runs the formatting check, static analysis, Android lint, all tests, and the debug build. CI runs the
+same command on every push. See [testing](docs/TESTING.md) for the manual checks.
+
+## Project structure
+
+```text
+app/            Entry point and home-screen registration
+core-design/    Theme shared by every screen
+feature-home/   Home screen
+build-logic/    Gradle rules shared by every module
+config/         Static analysis rules
+docs/           Vision, architecture, roadmap, testing, privacy and devlog
+```
+
+The [architecture guide](docs/ARCHITECTURE.md) explains how the modules fit together.
+
+## Privacy
+
+OSysMob does not request internet access, so Android prevents it from sending anything. A test fails if that
+permission is ever added. Read the [privacy statement](docs/PRIVACY.md).
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. Report security problems privately, as described in
+[SECURITY.md](SECURITY.md).
+
+## License
+
+Code and artwork are licensed under the [Apache License 2.0](LICENSE).
+
+Android is a trademark of Google LLC. OSysMob is not affiliated with or endorsed by Google.

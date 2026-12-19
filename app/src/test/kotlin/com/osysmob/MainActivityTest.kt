@@ -1,0 +1,70 @@
+package com.osysmob
+
+import android.Manifest
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
+import android.provider.Settings
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.google.common.truth.Truth.assertThat
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
+
+/** Protects what Android needs to accept the app as a home screen. */
+@RunWith(AndroidJUnit4::class)
+class MainActivityTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<MainActivity>()
+
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+    private val packageManager = context.packageManager
+
+    @Test
+    fun `pressing Home can open the app`() {
+        val pressHome = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+
+        val candidates = packageManager.queryIntentActivities(pressHome, PackageManager.MATCH_DEFAULT_ONLY)
+
+        assertThat(candidates.map { it.activityInfo.name }).contains(MainActivity::class.java.name)
+    }
+
+    @Test
+    fun `Home always returns to the same instance`() {
+        val activity = packageManager.getActivityInfo(ComponentName(context, MainActivity::class.java), 0)
+
+        assertThat(activity.launchMode).isEqualTo(ActivityInfo.LAUNCH_SINGLE_TASK)
+    }
+
+    @Test
+    fun `app cannot use the network`() {
+        val info = packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
+
+        assertThat(info.requestedPermissions.orEmpty().toList()).doesNotContain(Manifest.permission.INTERNET)
+    }
+
+    @Test
+    fun `first start shows the home screen`() {
+        compose.onNodeWithText("OSysMob").assertIsDisplayed()
+    }
+
+    @Test
+    fun `setup button opens the home app setting`() {
+        // Another launcher being the default is simulated by removing this app's home filter.
+        shadowOf(packageManager).clearIntentFilterForActivity(ComponentName(context, MainActivity::class.java))
+        compose.activityRule.scenario.recreate()
+
+        compose.onNodeWithText("Choose home app").performClick()
+
+        val started = shadowOf(compose.activity).nextStartedActivity
+        assertThat(started.action).isEqualTo(Settings.ACTION_HOME_SETTINGS)
+    }
+}
