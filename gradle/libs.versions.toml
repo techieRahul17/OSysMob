@@ -6,7 +6,7 @@ targetSdk = "36"
 
 # Build tools
 agp = "9.0.1"
-kotlin = "2.3.20"
+kotlin = "2.5.0"
 ktlintGradle = "14.0.1"
 ktlint = "1.8.0"
 detekt = "1.23.8"
