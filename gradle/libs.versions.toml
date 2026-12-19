@@ -13,7 +13,7 @@ detekt = "1.23.8"
 
 # AndroidX
 activity = "1.12.4"
-composeBom = "2026.06.01"
+composeBom = "2026.12.00"
 lifecycle = "2.10.0"
 
 # Testing
