@@ -20,5 +20,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "OSysMob"
 
 include(":app")
+include(":core-data")
 include(":core-design")
+include(":feature-drawer")
 include(":feature-home")

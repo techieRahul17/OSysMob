@@ -1,13 +1,18 @@
 package com.osysmob.feature.home
 
 import androidx.lifecycle.ViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-data class HomeUiState(val isDefaultHome: Boolean)
+internal data class HomeUiState(val isDefaultHome: Boolean)
 
-internal class HomeViewModel(private val defaultHome: DefaultHome) : ViewModel() {
+@HiltViewModel
+internal class HomeViewModel
+@Inject
+constructor(private val defaultHome: DefaultHome) : ViewModel() {
     private val mutableState = MutableStateFlow(readState())
     val state: StateFlow<HomeUiState> = mutableState.asStateFlow()
 

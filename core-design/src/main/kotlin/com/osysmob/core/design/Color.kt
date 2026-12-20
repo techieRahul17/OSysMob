@@ -22,7 +22,7 @@ internal val LightColors =
         surface = Paper,
         onSurface = Ink,
         onSurfaceVariant = MutedOnPaper,
-        surfaceContainer = PaperRaised,
+        surfaceContainer = PaperRaised
     )
 
 internal val DarkColors =
@@ -34,5 +34,5 @@ internal val DarkColors =
         surface = Night,
         onSurface = Paper,
         onSurfaceVariant = MutedOnNight,
-        surfaceContainer = NightRaised,
+        surfaceContainer = NightRaised
     )

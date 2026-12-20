@@ -9,16 +9,16 @@ day, understands plain language, and keeps that intelligence on the device.
 OSysMob is a normal Android app that takes over the Home button. It needs no root and no flashing, and every app you
 already use keeps working.
 
-> **Status: early development.** Today OSysMob can become your home screen. It has no app drawer yet, so set it as your
-> home screen only on an emulator or a spare phone.
+> **Status: early development.** Today OSysMob can become your home screen, list your apps and open them. It has not been
+> tested for daily use yet, so try it on an emulator or a spare phone.
 
 ## Features
 
 | Feature | What it does | Status |
 | --- | --- | --- |
 | Home screen | Opens when you press Home and guides you through setup | Available |
-| App drawer and search | Finds and opens any installed app | Next |
-| Theme editor | Changes color, shape and density live | Planned |
+| App drawer and search | Finds and opens any installed app | Available |
+| Theme editor | Changes color, shape and density live | Next |
 | Home pages and gestures | Swipeable pages with a clock, dock and one-handed gestures | Planned |
 | Work Modes | Deep Focus, Meetings, Commute and Off-duty change the whole phone | Planned |
 | Day Rail | Shows today's calendar as a timeline with a "now" marker | Planned |
@@ -62,13 +62,16 @@ Uninstalling also restores the previous launcher: `adb uninstall com.osysmob`.
 ```
 
 This one command runs the formatting check, static analysis, Android lint, all tests, and the debug build. CI runs the
-same command on every push. See [testing](docs/TESTING.md) for the manual checks.
+same command on every push. See [testing](docs/TESTING.md) for details and the
+[phone checklist](docs/PHONE_CHECKLIST.md) for the manual checks.
 
 ## Project structure
 
 ```text
-app/            Entry point and home-screen registration
+app/            Entry point, home-screen registration and navigation
+core-data/      Installed apps
 core-design/    Theme shared by every screen
+feature-drawer/ App drawer and search
 feature-home/   Home screen
 build-logic/    Gradle rules shared by every module
 config/         Static analysis rules

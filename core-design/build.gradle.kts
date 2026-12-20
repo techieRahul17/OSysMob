@@ -1,5 +1,5 @@
 plugins {
-    id("osysmob.android.library")
+    id("osysmob.android.library.compose")
 }
 
 android {

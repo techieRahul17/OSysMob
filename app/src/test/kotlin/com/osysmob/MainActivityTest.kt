@@ -8,11 +8,13 @@ import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.provider.Settings
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
@@ -57,6 +59,29 @@ class MainActivityTest {
     }
 
     @Test
+    fun `pressing Home closes the drawer`() {
+        openDrawer()
+
+        val pressHome = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        compose.runOnUiThread {
+            InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(compose.activity, pressHome)
+        }
+
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        compose.onNodeWithText("All apps").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Back closes the drawer`() {
+        openDrawer()
+
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+
+        compose.onNodeWithText("All apps").assertIsDisplayed()
+        assertThat(compose.activity.isFinishing).isFalse()
+    }
+
+    @Test
     fun `setup button opens the home app setting`() {
         // Another launcher being the default is simulated by removing this app's home filter.
         shadowOf(packageManager).clearIntentFilterForActivity(ComponentName(context, MainActivity::class.java))
@@ -66,5 +91,10 @@ class MainActivityTest {
 
         val started = shadowOf(compose.activity).nextStartedActivity
         assertThat(started.action).isEqualTo(Settings.ACTION_HOME_SETTINGS)
+    }
+
+    private fun openDrawer() {
+        compose.onNodeWithText("All apps").performClick()
+        compose.onNode(hasSetTextAction()).assertIsDisplayed()
     }
 }

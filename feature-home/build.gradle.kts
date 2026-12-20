@@ -1,5 +1,6 @@
 plugins {
-    id("osysmob.android.library")
+    id("osysmob.android.library.compose")
+    id("osysmob.hilt")
 }
 
 android {
@@ -9,6 +10,6 @@ android {
 dependencies {
     implementation(projects.coreDesign)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.hilt.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
 }

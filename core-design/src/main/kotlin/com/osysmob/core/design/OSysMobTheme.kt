@@ -9,6 +9,6 @@ import androidx.compose.runtime.Composable
 fun OSysMobTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = if (darkTheme) DarkColors else LightColors,
-        content = content,
+        content = content
     )
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drawer_search">Search apps</string>
+    <string name="drawer_clear_search">Clear search</string>
+    <string name="drawer_empty">No apps found</string>
+    <string name="drawer_no_results">No apps match “%1$s”</string>
+    <string name="drawer_open_failed">Couldn’t open %1$s</string>
+</resources>

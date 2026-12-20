@@ -1,5 +1,6 @@
 plugins {
     id("osysmob.android.application")
+    id("osysmob.hilt")
 }
 
 android {
@@ -13,7 +14,9 @@ android {
 }
 
 dependencies {
+    implementation(projects.coreData)
     implementation(projects.coreDesign)
+    implementation(projects.featureDrawer)
     implementation(projects.featureHome)
     implementation(libs.androidx.activity.compose)
 }

@@ -5,6 +5,7 @@ plugins {
 }
 
 android {
-    configureAndroidCompose(this)
+    configureAndroid(this)
+    configureCompose(this)
     defaultConfig.targetSdk = catalog.version("targetSdk").toInt()
 }

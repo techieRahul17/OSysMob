@@ -23,6 +23,7 @@ class HomeScreenTest {
     val compose = createComposeRule()
 
     private var clicks = 0
+    private var drawerOpened = 0
 
     @Test
     fun `offers setup while another app is the home screen`() {
@@ -50,12 +51,25 @@ class HomeScreenTest {
         assertThat(clicks).isEqualTo(1)
     }
 
+    @Test
+    fun `All apps opens the drawer`() {
+        show(isDefaultHome = true)
+
+        compose.onNodeWithText("All apps").assertHeightIsAtLeast(48.dp).performClick()
+
+        assertThat(drawerOpened).isEqualTo(1)
+    }
+
     private fun show(isDefaultHome: Boolean, fontScale: Float = 1f) {
         compose.setContent {
             val density = LocalDensity.current.density
             CompositionLocalProvider(LocalDensity provides Density(density, fontScale)) {
                 OSysMobTheme {
-                    HomeScreen(state = HomeUiState(isDefaultHome), onChooseHomeApp = { clicks++ })
+                    HomeScreen(
+                        state = HomeUiState(isDefaultHome),
+                        onChooseHomeApp = { clicks++ },
+                        onOpenDrawer = { drawerOpened++ }
+                    )
                 }
             }
         }

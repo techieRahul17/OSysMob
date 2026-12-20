@@ -4,4 +4,5 @@
     <string name="home_setup_title">Make this your home screen</string>
     <string name="home_setup_body">Choose OSysMob in the next screen, and it opens every time you press Home. You can switch back at any time in Settings.</string>
     <string name="home_setup_action">Choose home app</string>
+    <string name="home_open_drawer">All apps</string>
 </resources>

@@ -6,14 +6,18 @@ custom Android system image.
 ## Modules
 
 ```text
-app ──> feature-home ──> core-design
- └───────────────────────────^
+app ──> feature-home ────> core-design
+ │                             ^
+ └────> feature-drawer ────────┤
+             └───────────> core-data
 ```
 
 | Module | Owns |
 | --- | --- |
-| `app` | The single activity, the manifest entry that makes Android offer the app as a home screen, and the app icon |
+| `app` | The single activity, switching between screens, the manifest entry that makes Android offer the app as a home screen, and the app icon |
 | `feature-home` | The home screen, its state, and the check for the default home app |
+| `feature-drawer` | The app drawer and search |
+| `core-data` | The list of installed apps, their icons, and opening them |
 | `core-design` | Colors and the theme that every screen uses |
 | `build-logic` | Gradle convention plugins, so SDK levels, Compose and quality checks are configured once |
 
@@ -45,11 +49,16 @@ Android ──> DefaultHome ──> HomeViewModel ──> HomeRoute ──> Home
 | Block Back only when OSysMob is the default home app | Nothing is behind a home screen, but someone who is only trying the app must be able to leave. |
 | `singleTask` launch mode | Every press of Home returns to the same screen. |
 | Turn app backup off | Later versions will hold calendar and notification data that should stay on the phone. |
-| Add Hilt, Room and DataStore when a feature needs them | Unused libraries slow the build and hide what the app does. |
+| Use Hilt for dependencies | Several features need the same app list, and tests can replace it. |
+| Ask to see only apps with a launcher icon | It covers everything a drawer needs without the "query all packages" permission. |
+| Read apps through `LauncherApps` | It is Android's service for home screens, and it includes work profile apps. |
+| Keep the search text in the drawer screen | It survives rotation and disappears when the drawer closes. |
+| Add Room and DataStore when a feature needs them | Unused libraries slow the build and hide what the app does. |
 | Compile against SDK 36 | Every library in use supports it. Compose 1.13 and newer need SDK 37, so move both together. |
 
 ## Add a module
 
-1. Create the folder with a `build.gradle.kts` that applies `osysmob.android.library` and sets a `namespace`.
+1. Create the folder with a `build.gradle.kts` that sets a `namespace` and applies `osysmob.android.library.compose`,
+   or `osysmob.android.library` if the module has no UI. Add `osysmob.hilt` if it provides or needs dependencies.
 2. Add it to `settings.gradle.kts`.
 3. Add it to the table above.

@@ -8,12 +8,20 @@ local.properties
 .idea/
 *.iml
 .vscode/
+.classpath
+.project
+.settings/
+bin/
 .DS_Store
 
 # Signing keys and secrets: never commit these
 *.jks
 *.keystore
 keystore.properties
+
+# Java crash reports
+hs_err_pid*.log
+replay_pid*.log
 
 # Build outputs
 *.apk
