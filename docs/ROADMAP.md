@@ -6,7 +6,7 @@ Each day has one deliverable and one test. Each week ends with a gate, and the n
 
 **Gate:** OSysMob runs as the home screen of a spare phone all day without crashing.
 
-Days 1 and 2 are built. Their checks on a real phone are still open in the
+Days 1 to 3 are built. Their checks on a real phone are still open in the
 [phone checklist](PHONE_CHECKLIST.md).
 
 | Day | Goal | Done when |

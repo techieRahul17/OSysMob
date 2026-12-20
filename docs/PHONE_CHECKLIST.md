@@ -39,6 +39,15 @@ result is right, and write down what happened when it is not.
 - [ ] Turn on TalkBack and swipe through the drawer: each app name is read once, as a button.
 - [ ] If the phone has a work profile: work apps appear with a badge and open.
 
+## Day 3: design tokens and dynamic color
+
+- [ ] Android 12 or newer: change the wallpaper to one with a clearly different color, then press Home. The colors of
+      the home screen and the drawer follow it.
+- [ ] Android 11 or older: the home screen uses the built-in dark blue and off-white colors.
+- [ ] Switch between light and dark theme while OSysMob is open: both screens change at once and stay readable.
+- [ ] Compare the home screen and the drawer: background, text and button colors match.
+- [ ] Tap **All apps** and the search field near their edges: both react on the first tap.
+
 ## After testing
 
 - [ ] `adb logcat -d -b crash` shows no crash from `com.osysmob`.

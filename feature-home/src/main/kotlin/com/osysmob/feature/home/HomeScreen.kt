@@ -15,7 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -28,11 +27,11 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.osysmob.core.design.OSysMobTheme
+import com.osysmob.core.design.Tokens
 
 /** Connects the home screen to Android. [HomeScreen] holds the layout and stays free of system calls. */
 @Composable
@@ -63,27 +62,31 @@ internal fun HomeScreen(
     onOpenDrawer: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Surface(modifier = modifier.fillMaxSize(), color = Tokens.color.background) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             Column(
                 modifier =
                     Modifier
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
-                        .padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(32.dp)
+                        .padding(Tokens.spacing.l),
+                verticalArrangement = Arrangement.spacedBy(Tokens.spacing.xl)
             ) {
                 Text(
                     text = stringResource(R.string.home_title),
                     modifier = Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium
+                    style = Tokens.type.title
                 )
                 if (!state.isDefaultHome) {
                     SetupCard(onChooseHomeApp)
                 }
             }
-            TextButton(onClick = onOpenDrawer, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                Text(stringResource(R.string.home_open_drawer), style = MaterialTheme.typography.titleMedium)
+            TextButton(
+                onClick = onOpenDrawer,
+                modifier = Modifier.fillMaxWidth().heightIn(min = Tokens.size.touchTarget),
+                shape = Tokens.shape.control
+            ) {
+                Text(stringResource(R.string.home_open_drawer))
             }
         }
     }
@@ -91,18 +94,28 @@ internal fun HomeScreen(
 
 @Composable
 private fun SetupCard(onChooseHomeApp: () -> Unit) {
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
-        Column(modifier = Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Card(
+        shape = Tokens.shape.card,
+        colors = CardDefaults.cardColors(containerColor = Tokens.color.card, contentColor = Tokens.color.text)
+    ) {
+        Column(
+            modifier = Modifier.padding(Tokens.spacing.l),
+            verticalArrangement = Arrangement.spacedBy(Tokens.spacing.m)
+        ) {
             Text(
                 text = stringResource(R.string.home_setup_title),
-                style = MaterialTheme.typography.titleLarge
+                style = Tokens.type.heading
             )
             Text(
                 text = stringResource(R.string.home_setup_body),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyLarge
+                color = Tokens.color.mutedText,
+                style = Tokens.type.body
             )
-            Button(onClick = onChooseHomeApp, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Button(
+                onClick = onChooseHomeApp,
+                modifier = Modifier.fillMaxWidth().heightIn(min = Tokens.size.touchTarget),
+                shape = Tokens.shape.control
+            ) {
                 Text(stringResource(R.string.home_setup_action))
             }
         }

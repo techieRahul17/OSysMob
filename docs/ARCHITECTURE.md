@@ -18,7 +18,7 @@ app ──> feature-home ────> core-design
 | `feature-home` | The home screen, its state, and the check for the default home app |
 | `feature-drawer` | The app drawer and search |
 | `core-data` | The list of installed apps, their icons, and opening them |
-| `core-design` | Colors and the theme that every screen uses |
+| `core-design` | Design tokens and the theme that every screen uses |
 | `build-logic` | Gradle convention plugins, so SDK levels, Compose and quality checks are configured once |
 
 Three rules keep the modules independent:
@@ -41,6 +41,19 @@ Android ──> DefaultHome ──> HomeViewModel ──> HomeRoute ──> Home
 - `HomeRoute` connects that state to Android.
 - `DefaultHome` hides the system call behind an interface, so tests can replace it.
 
+## Design tokens
+
+Every color, text style, shape, distance and size lives in `DesignTokens`. Screens read them through `Tokens`:
+
+```kotlin
+Text(text, color = Tokens.color.mutedText, modifier = Modifier.padding(Tokens.spacing.m))
+```
+
+- Change a value in `DesignTokens.kt` and every screen follows. Material components follow too, because the Material
+  theme is filled from the same tokens.
+- `./gradlew detekt` fails when a feature module uses `MaterialTheme`, `Color`, `dp` or `sp` directly.
+- Tests check that text has a contrast of at least 4.5 to 1, for the built-in and the wallpaper colors.
+
 ## Decisions
 
 | Decision | Reason |
@@ -49,6 +62,7 @@ Android ──> DefaultHome ──> HomeViewModel ──> HomeRoute ──> Home
 | Block Back only when OSysMob is the default home app | Nothing is behind a home screen, but someone who is only trying the app must be able to leave. |
 | `singleTask` launch mode | Every press of Home returns to the same screen. |
 | Turn app backup off | Later versions will hold calendar and notification data that should stay on the phone. |
+| Follow the wallpaper colors by default | The phone should feel like the user's own. The theme editor will add a choice. |
 | Use Hilt for dependencies | Several features need the same app list, and tests can replace it. |
 | Ask to see only apps with a launcher icon | It covers everything a drawer needs without the "query all packages" permission. |
 | Read apps through `LauncherApps` | It is Android's service for home screens, and it includes work profile apps. |

@@ -18,8 +18,9 @@ already use keeps working.
 | --- | --- | --- |
 | Home screen | Opens when you press Home and guides you through setup | Available |
 | App drawer and search | Finds and opens any installed app | Available |
-| Theme editor | Changes color, shape and density live | Next |
-| Home pages and gestures | Swipeable pages with a clock, dock and one-handed gestures | Planned |
+| Wallpaper colors | Matches light and dark themes to your wallpaper on Android 12 and newer | Available |
+| Theme editor | Changes color, shape and density live | Planned |
+| Home pages and gestures | Swipeable pages with a clock, dock and one-handed gestures | Next |
 | Work Modes | Deep Focus, Meetings, Commute and Off-duty change the whole phone | Planned |
 | Day Rail | Shows today's calendar as a timeline with a "now" marker | Planned |
 | Notification digest | Holds noise and lets important people through | Planned |
@@ -70,7 +71,7 @@ same command on every push. See [testing](docs/TESTING.md) for details and the
 ```text
 app/            Entry point, home-screen registration and navigation
 core-data/      Installed apps
-core-design/    Theme shared by every screen
+core-design/    Design tokens and theme shared by every screen
 feature-drawer/ App drawer and search
 feature-home/   Home screen
 build-logic/    Gradle rules shared by every module

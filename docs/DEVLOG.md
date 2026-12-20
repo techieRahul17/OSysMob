@@ -2,6 +2,26 @@
 
 Newest entry first.
 
+## Day 3: design tokens and dynamic color (21 December 2026)
+
+**Goal:** changing one token restyles every screen.
+
+**Built**
+
+- Design tokens for color, type, shape, spacing and size, in light and dark
+- Colors that follow the wallpaper on Android 12 and newer
+- The home screen and the drawer use only tokens, and a detekt rule keeps it that way
+- Contrast tests for the built-in and the wallpaper colors
+
+**Decided**
+
+- Wallpaper colors are on by default. Day 6 adds the theme editor with a choice.
+- Material components get their theme from the tokens, so there is one source for every value.
+
+**Still to check:** Days 1 to 3 in [PHONE_CHECKLIST.md](PHONE_CHECKLIST.md).
+
+**Next:** Day 4, home pages, a clock card and a saved layout.
+
 ## Day 2: app drawer and search (20 December 2026)
 
 **Goal:** open Chrome and Settings from OSysMob.

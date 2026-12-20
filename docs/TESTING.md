@@ -8,7 +8,7 @@
 
 | Check | Run it alone | What it protects |
 | --- | --- | --- |
-| Tests | `./gradlew testDebugUnitTest` | Home registration, app search, screen behavior, large text, no internet permission |
+| Tests | `./gradlew testDebugUnitTest` | Home registration, app search, screen behavior, large text, color contrast, no internet permission |
 | Formatting | `./gradlew ktlintCheck` | Consistent style. Fix problems with `./gradlew ktlintFormat`. |
 | Static analysis | `./gradlew detekt` | Common Kotlin mistakes |
 | Android lint | `./gradlew :app:lintDebug` | Android, accessibility and security mistakes |

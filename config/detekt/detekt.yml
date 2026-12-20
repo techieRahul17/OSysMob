@@ -5,6 +5,19 @@ naming:
     ignoreAnnotated: ['Composable']
 
 style:
+  # Keeps screens on the design tokens, so changing one token restyles every screen.
+  ForbiddenImport:
+    active: true
+    includes: ['**/feature-*/src/main/**']
+    imports:
+      - value: 'androidx.compose.material3.MaterialTheme'
+        reason: 'Use Tokens from core-design.'
+      - value: 'androidx.compose.ui.graphics.Color'
+        reason: 'Use Tokens.color from core-design.'
+      - value: 'androidx.compose.ui.unit.dp'
+        reason: 'Use Tokens.spacing or Tokens.size from core-design.'
+      - value: 'androidx.compose.ui.unit.sp'
+        reason: 'Use Tokens.type from core-design.'
   MagicNumber:
     ignorePropertyDeclaration: true
   UnusedPrivateMember:

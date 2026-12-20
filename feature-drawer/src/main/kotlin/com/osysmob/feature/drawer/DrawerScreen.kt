@@ -21,7 +21,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -47,12 +46,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.osysmob.core.data.apps.AppId
 import com.osysmob.core.data.apps.InstalledApp
 import com.osysmob.core.design.OSysMobTheme
+import com.osysmob.core.design.Tokens
 
 /** Connects the app drawer to Android. [DrawerScreen] holds the layout. */
 @Composable
@@ -88,7 +87,7 @@ internal fun DrawerScreen(
     var query by rememberSaveable { mutableStateOf("") }
     val results = remember(apps, query) { apps?.matching(query) }
 
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Surface(modifier = modifier.fillMaxSize(), color = Tokens.color.background) {
         Column(modifier = Modifier.safeDrawingPadding()) {
             SearchField(
                 query = query,
@@ -110,7 +109,7 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit, onSubmit
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = Tokens.spacing.m, vertical = Tokens.spacing.s),
         placeholder = { Text(stringResource(R.string.drawer_search)) },
         leadingIcon = { Icon(painterResource(R.drawable.ic_search), contentDescription = null) },
         trailingIcon = {
@@ -123,7 +122,7 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit, onSubmit
         keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Go),
         keyboardActions = KeyboardActions(onGo = { onSubmit() }),
         singleLine = true,
-        shape = MaterialTheme.shapes.extraLarge
+        shape = Tokens.shape.control
     )
 }
 
@@ -137,10 +136,10 @@ private fun NoResults(query: String) {
         }
     Text(
         text = message,
-        modifier = Modifier.fillMaxWidth().padding(32.dp),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.fillMaxWidth().padding(Tokens.spacing.xl),
+        color = Tokens.color.mutedText,
         textAlign = TextAlign.Center,
-        style = MaterialTheme.typography.bodyLarge
+        style = Tokens.type.body
     )
 }
 
@@ -151,11 +150,11 @@ private fun AppGrid(
     onOpen: (InstalledApp) -> Unit
 ) {
     // Larger text gets wider columns, so names stay readable.
-    val columnWidth = 80.dp * LocalDensity.current.fontScale.coerceIn(1f, MAX_COLUMN_SCALE)
+    val columnWidth = Tokens.size.appColumn * LocalDensity.current.fontScale.coerceIn(1f, MAX_COLUMN_SCALE)
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = columnWidth),
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(8.dp)
+        contentPadding = PaddingValues(Tokens.spacing.s)
     ) {
         items(apps, key = { "${it.id.profile}/${it.id.packageName}/${it.id.activityName}" }) { app ->
             AppItem(app, loadIcon, onClick = { onOpen(app) })
@@ -169,13 +168,13 @@ private fun AppItem(app: InstalledApp, loadIcon: suspend (InstalledApp) -> Bitma
     Column(
         modifier =
             Modifier
-                .clip(MaterialTheme.shapes.large)
+                .clip(Tokens.shape.item)
                 .clickable(role = Role.Button, onClick = onClick)
-                .padding(horizontal = 4.dp, vertical = 12.dp),
+                .padding(horizontal = Tokens.spacing.xs, vertical = Tokens.spacing.m),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(Tokens.spacing.s)
     ) {
-        Box(Modifier.size(48.dp)) {
+        Box(Modifier.size(Tokens.size.appIcon)) {
             icon?.let { Image(it.asImageBitmap(), contentDescription = null, modifier = Modifier.fillMaxSize()) }
         }
         Text(
@@ -184,7 +183,7 @@ private fun AppItem(app: InstalledApp, loadIcon: suspend (InstalledApp) -> Bitma
             textAlign = TextAlign.Center,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.labelMedium
+            style = Tokens.type.label
         )
     }
 }
