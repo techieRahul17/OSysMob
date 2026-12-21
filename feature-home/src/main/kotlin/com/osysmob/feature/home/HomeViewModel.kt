@@ -1,7 +1,11 @@
 package com.osysmob.feature.home
 
+import android.graphics.Bitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.osysmob.core.data.apps.AppRepository
+import com.osysmob.core.data.apps.InstalledApp
+import com.osysmob.core.data.dock.DockRepository
 import com.osysmob.core.data.layout.CardType
 import com.osysmob.core.data.layout.HomeLayoutRepository
 import com.osysmob.core.data.layout.HomePage
@@ -14,20 +18,26 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/** [pages] is null until the saved layout has loaded. */
-internal data class HomeUiState(val isDefaultHome: Boolean, val pages: List<HomePage>?)
+/** [pages] and [dock] are null until they have loaded. In [dock], null is an empty slot. */
+internal data class HomeUiState(
+    val isDefaultHome: Boolean,
+    val pages: List<HomePage>?,
+    val dock: List<InstalledApp?>? = null
+)
 
 @HiltViewModel
 internal class HomeViewModel
 @Inject
 constructor(
     private val defaultHome: DefaultHome,
-    private val layout: HomeLayoutRepository
+    private val layout: HomeLayoutRepository,
+    private val dock: DockRepository,
+    private val apps: AppRepository
 ) : ViewModel() {
     private val isDefaultHome = MutableStateFlow(defaultHome.isThisApp())
 
     val state: StateFlow<HomeUiState> =
-        combine(isDefaultHome, layout.pages, ::HomeUiState)
+        combine(isDefaultHome, layout.pages, dock.dock, ::HomeUiState)
             .stateIn(
                 viewModelScope,
                 SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
@@ -37,6 +47,14 @@ constructor(
     /** Reads the setting again, because the user can change it outside the app. */
     fun refresh() {
         isDefaultHome.value = defaultHome.isThisApp()
+    }
+
+    suspend fun icon(app: InstalledApp): Bitmap? = apps.icon(app)
+
+    fun open(app: InstalledApp): Boolean = apps.open(app)
+
+    fun removeFromDock(app: InstalledApp) {
+        viewModelScope.launch { dock.remove(app) }
     }
 
     fun addPage() {

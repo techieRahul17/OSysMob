@@ -16,6 +16,7 @@ android {
 dependencies {
     implementation(projects.coreData)
     implementation(projects.coreDesign)
+    implementation(projects.featureCommand)
     implementation(projects.featureDrawer)
     implementation(projects.featureHome)
     implementation(libs.androidx.activity.compose)

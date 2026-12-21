@@ -5,6 +5,7 @@ import android.content.Intent
 import android.provider.Settings
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -45,6 +46,12 @@ class ClockCardTest {
     }
 
     @Test
+    fun `splits the time into hours and minutes`() {
+        assertThat(clockFace(AFTERNOON, use24Hours = true, Locale.US)).isEqualTo(ClockFace("13", "05", period = null))
+        assertThat(clockFace(AFTERNOON, use24Hours = false, Locale.US)).isEqualTo(ClockFace("01", "05", period = "PM"))
+    }
+
+    @Test
     fun `writes the date in the language of the user`() {
         assertThat(formatDate(Locale.US, AFTERNOON)).isEqualTo("Thursday, January 1")
         assertThat(formatDate(Locale.GERMANY, AFTERNOON)).isEqualTo("Donnerstag, 1. Januar")
@@ -54,12 +61,13 @@ class ClockCardTest {
     fun `moves on when Android announces a new minute`() {
         var time = AFTERNOON
         compose.setContent { OSysMobTheme { ClockCard(readTime = { time }) } }
-        compose.onNodeWithText("13:05").assertIsDisplayed()
+        compose.onNodeWithText("05").assertDoesNotExist()
+        compose.onNodeWithContentDescription("13:05", substring = true).assertIsDisplayed()
 
         time += ONE_MINUTE
         context.sendBroadcast(Intent(Intent.ACTION_TIME_TICK))
 
-        compose.onNodeWithText("13:06").assertIsDisplayed()
+        compose.onNodeWithContentDescription("13:06, Thursday, January 1").assertIsDisplayed()
     }
 
     private fun useHours(value: String) {

@@ -22,5 +22,6 @@ rootProject.name = "OSysMob"
 include(":app")
 include(":core-data")
 include(":core-design")
+include(":feature-command")
 include(":feature-drawer")
 include(":feature-home")

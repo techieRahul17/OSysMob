@@ -4,6 +4,10 @@ import android.content.Context
 import androidx.room.Room
 import com.osysmob.core.data.apps.AppRepository
 import com.osysmob.core.data.apps.SystemAppRepository
+import com.osysmob.core.data.dock.AndroidDockDefaults
+import com.osysmob.core.data.dock.DockDefaults
+import com.osysmob.core.data.dock.DockRepository
+import com.osysmob.core.data.dock.RoomDockRepository
 import com.osysmob.core.data.layout.HomeLayoutRepository
 import com.osysmob.core.data.layout.RoomHomeLayoutRepository
 import dagger.Binds
@@ -30,6 +34,12 @@ internal interface DataModule {
 
     @Binds
     fun homeLayoutRepository(implementation: RoomHomeLayoutRepository): HomeLayoutRepository
+
+    @Binds
+    fun dockRepository(implementation: RoomDockRepository): DockRepository
+
+    @Binds
+    fun dockDefaults(implementation: AndroidDockDefaults): DockDefaults
 
     companion object {
         @Provides

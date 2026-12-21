@@ -2,6 +2,28 @@
 
 Newest entry first.
 
+## Day 5: dock and gestures, new look (21 December 2026)
+
+**Goal:** gestures that work one-handed.
+
+**Built**
+
+- A dock with four apps and the all apps button, filled from Android's default phone, messages, browser and camera
+- Swipe up for all apps and down for the command bar, anywhere on the screen
+- Touch and hold to edit the home page or to change the dock
+- A placeholder command bar module for week 3
+- Database version 2 with a tested migration
+- The sea glass theme: new colors, a large two-line clock and search at the bottom of the drawer
+
+**Decided**
+
+- OSysMob shows its own colors by default; following the wallpaper becomes an option on Day 6.
+- Swipes count only what a scrolling list leaves over, so scrolling and swiping never fight.
+
+**Still to check:** Days 1 to 5 in [PHONE_CHECKLIST.md](PHONE_CHECKLIST.md).
+
+**Next:** Day 6, the theme editor.
+
 ## Day 4: home pages and clock card (21 December 2026)
 
 **Goal:** a layout that survives an app restart.

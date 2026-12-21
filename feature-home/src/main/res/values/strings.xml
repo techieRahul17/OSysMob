@@ -4,7 +4,13 @@
     <string name="home_setup_body">Choose OSysMob in the next screen, and it opens every time you press Home. You can switch back at any time in Settings.</string>
     <string name="home_setup_action">Choose home app</string>
     <string name="home_open_drawer">All apps</string>
+    <string name="home_open_command_bar">Command bar</string>
+    <string name="home_open_failed">Couldn’t open %1$s</string>
+    <string name="home_dock_options">Dock options</string>
+    <string name="home_dock_remove">Remove from dock</string>
+    <string name="home_dock_empty">Empty dock space. Opens all apps, where you can add one.</string>
     <string name="home_edit">Edit home</string>
+    <string name="home_empty_page">Touch and hold to add a card to this page.</string>
     <string name="home_done">Done</string>
     <string name="home_add_page">Add page</string>
     <string name="home_remove_page">Remove page</string>

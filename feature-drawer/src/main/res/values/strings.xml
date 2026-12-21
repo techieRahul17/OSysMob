@@ -4,5 +4,9 @@
     <string name="drawer_clear_search">Clear search</string>
     <string name="drawer_empty">No apps found</string>
     <string name="drawer_no_results">No apps match “%1$s”</string>
+    <string name="drawer_app_options">App options</string>
+    <string name="drawer_dock_add">Add to dock</string>
+    <string name="drawer_dock_remove">Remove from dock</string>
+    <string name="drawer_dock_full">The dock is full. Remove an app from it first.</string>
     <string name="drawer_open_failed">Couldn’t open %1$s</string>
 </resources>

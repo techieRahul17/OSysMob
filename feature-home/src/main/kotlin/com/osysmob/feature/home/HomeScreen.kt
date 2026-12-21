@@ -2,7 +2,10 @@ package com.osysmob.feature.home
 
 import android.content.Intent
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.Button
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,25 +31,33 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewFontScale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.osysmob.core.data.apps.AppId
+import com.osysmob.core.data.apps.InstalledApp
 import com.osysmob.core.data.layout.CardType
 import com.osysmob.core.data.layout.HomeCard
 import com.osysmob.core.data.layout.HomePage
 import com.osysmob.core.design.OSysMobTheme
 import com.osysmob.core.design.Tokens
+import com.osysmob.core.design.verticalSwipe
 import kotlinx.coroutines.launch
 
 /** Connects the home screen to the saved layout and to Android. [HomeScreen] draws it. */
 @Composable
-fun HomeRoute(onOpenDrawer: () -> Unit) {
+fun HomeRoute(onOpenDrawer: () -> Unit, onOpenCommandBar: () -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val viewModel = hiltViewModel<HomeViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -63,14 +75,33 @@ fun HomeRoute(onOpenDrawer: () -> Unit) {
             HomeActions(
                 onChooseHomeApp = { context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) },
                 onOpenDrawer = onOpenDrawer,
-                onAddPage = viewModel::addPage,
-                onRemovePage = viewModel::removePage,
-                onAddCard = viewModel::addCard,
-                onRemoveCard = viewModel::removeCard
+                onOpenCommandBar = onOpenCommandBar,
+                dock =
+                    DockActions(
+                        onOpenApp = { app ->
+                            if (!viewModel.open(app)) {
+                                val message = resources.getString(R.string.home_open_failed, app.label)
+                                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        onRemove = viewModel::removeFromDock,
+                        loadIcon = viewModel::icon
+                    ),
+                edit =
+                    EditActions(
+                        onAddPage = viewModel::addPage,
+                        onRemovePage = viewModel::removePage,
+                        onAddCard = viewModel::addCard,
+                        onRemoveCard = viewModel::removeCard
+                    )
             )
     )
 }
 
+/**
+ * Swipe up for all apps and down for the command bar, anywhere on the screen. Touch and hold a page to edit it.
+ * TalkBack offers the same as actions.
+ */
 @Composable
 internal fun HomeScreen(state: HomeUiState, actions: HomeActions, modifier: Modifier = Modifier) {
     var editing by rememberSaveable { mutableStateOf(false) }
@@ -78,33 +109,98 @@ internal fun HomeScreen(state: HomeUiState, actions: HomeActions, modifier: Modi
     OnHomePressed { editing = false }
     BackHandler(enabled = editing) { editing = false }
 
+    val editLabel = stringResource(R.string.home_edit)
+    val commandLabel = stringResource(R.string.home_open_command_bar)
     Surface(modifier = modifier.fillMaxSize(), color = Tokens.color.background) {
-        Column(modifier = Modifier.safeDrawingPadding()) {
-            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (state.pages != null) {
-                    val pageCount by rememberUpdatedState(state.pages.size)
-                    val pagerState = rememberPagerState { pageCount }
-                    FollowPages(pagerState, pageCount)
-                    HomePages(
-                        state = state,
-                        editing = editing,
-                        pagerState = pagerState,
-                        actions = actions,
-                        modifier = Modifier.weight(1f)
+        Column(
+            modifier =
+                Modifier
+                    .safeDrawingPadding()
+                    .verticalSwipe(
+                        onSwipeUp = actions.onOpenDrawer.takeUnless { editing },
+                        onSwipeDown = actions.onOpenCommandBar.takeUnless { editing }
                     )
-                    if (pageCount > 1) {
-                        PageDots(pageCount, pagerState.currentPage, Modifier.padding(Tokens.spacing.s))
+                    .semantics {
+                        customActions =
+                            listOf(
+                                CustomAccessibilityAction(editLabel) {
+                                    editing = true
+                                    true
+                                },
+                                CustomAccessibilityAction(commandLabel) {
+                                    actions.onOpenCommandBar()
+                                    true
+                                }
+                            )
                     }
-                }
+        ) {
+            PagesArea(state, editing, actions, onStartEditing = { editing = true }, modifier = Modifier.weight(1f))
+            val bottom = Modifier.padding(start = Tokens.spacing.m, end = Tokens.spacing.m, bottom = Tokens.spacing.m)
+            if (editing) {
+                EditBar(onAddPage = actions.edit.onAddPage, onDone = { editing = false }, modifier = bottom)
+            } else {
+                Dock(
+                    apps = state.dock ?: emptyList(),
+                    actions = actions.dock,
+                    onOpenDrawer = actions.onOpenDrawer,
+                    modifier = bottom
+                )
             }
-            Row(modifier = Modifier.fillMaxWidth().padding(horizontal = Tokens.spacing.m)) {
-                if (editing) {
-                    BarButton(R.string.home_add_page, actions.onAddPage, Modifier.weight(1f))
-                    BarButton(R.string.home_done, { editing = false }, Modifier.weight(1f))
-                } else {
-                    BarButton(R.string.home_edit, { editing = true }, Modifier.weight(1f))
-                    BarButton(R.string.home_open_drawer, actions.onOpenDrawer, Modifier.weight(1f))
+        }
+    }
+}
+
+/** The pages with their dots. Touching and holding a page starts editing. */
+@Composable
+private fun PagesArea(
+    state: HomeUiState,
+    editing: Boolean,
+    actions: HomeActions,
+    onStartEditing: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val startEditing by rememberUpdatedState(onStartEditing)
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        if (state.pages == null) return@Column
+        val pageCount by rememberUpdatedState(state.pages.size)
+        val pagerState = rememberPagerState { pageCount }
+        FollowPages(pagerState, pageCount)
+        HomePages(
+            state = state,
+            editing = editing,
+            pagerState = pagerState,
+            actions = actions,
+            modifier =
+                Modifier.weight(1f).pointerInput(Unit) {
+                    detectTapGestures(onLongPress = { startEditing() })
                 }
+        )
+        if (pageCount > 1) {
+            PageDots(pageCount, pagerState.currentPage, Modifier.padding(Tokens.spacing.m))
+        }
+    }
+}
+
+@Composable
+private fun EditBar(onAddPage: () -> Unit, onDone: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(modifier = modifier.fillMaxWidth(), shape = Tokens.shape.panel, color = Tokens.color.card) {
+        Row(
+            modifier = Modifier.padding(Tokens.spacing.s),
+            horizontalArrangement = Arrangement.spacedBy(Tokens.spacing.s)
+        ) {
+            TextButton(
+                onClick = onAddPage,
+                modifier = Modifier.weight(1f).heightIn(min = Tokens.size.touchTarget),
+                shape = Tokens.shape.control
+            ) {
+                Text(stringResource(R.string.home_add_page))
+            }
+            Button(
+                onClick = onDone,
+                modifier = Modifier.weight(1f).heightIn(min = Tokens.size.touchTarget),
+                shape = Tokens.shape.control
+            ) {
+                Text(stringResource(R.string.home_done))
             }
         }
     }
@@ -124,24 +220,16 @@ private fun FollowPages(pagerState: PagerState, pageCount: Int) {
     }
 }
 
-@Composable
-private fun BarButton(label: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    TextButton(
-        onClick = onClick,
-        modifier = modifier.heightIn(min = Tokens.size.touchTarget),
-        shape = Tokens.shape.control
-    ) {
-        Text(stringResource(label), textAlign = TextAlign.Center)
-    }
-}
-
 @PreviewLightDark
 @PreviewFontScale
 @Composable
 private fun HomePreview() {
     val clock = HomeCard(id = 1, CardType.CLOCK)
     val pages = listOf(HomePage(id = 1, cards = listOf(clock)), HomePage(id = 2, cards = emptyList()))
+    val dock = listOf("Phone", "Messages", "Chrome", null).map { label ->
+        label?.let { InstalledApp(AppId(it, it, profile = 0), it, revision = "1") }
+    }
     OSysMobTheme {
-        HomeScreen(state = HomeUiState(isDefaultHome = false, pages), actions = HomeActions())
+        HomeScreen(state = HomeUiState(isDefaultHome = true, pages, dock), actions = HomeActions())
     }
 }

@@ -6,9 +6,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -18,7 +18,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.osysmob.core.design.Tokens
@@ -26,30 +27,46 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** Shows the time and date in the user's own format. */
+/**
+ * The time, set large on two lines, and the date under it. It is the one large element of the home screen, so it
+ * has no card around it.
+ */
 @Composable
 internal fun ClockCard(modifier: Modifier = Modifier, readTime: () -> Long = System::currentTimeMillis) {
     val now = currentMinute(readTime)
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
+    val face = clockFace(now, DateFormat.is24HourFormat(context), locale)
+    val date = formatDate(locale, now)
+    val spoken = "${formatTime(context, now)}, $date"
 
-    HomeCardSurface(modifier) {
-        // TalkBack reads the time and the date as one item.
-        Column(modifier = Modifier.semantics(mergeDescendants = true) {}.padding(Tokens.spacing.l)) {
+    // TalkBack reads the whole time once, instead of the separate lines.
+    Column(modifier = modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = spoken }) {
+        Text(text = face.hours, maxLines = 1, softWrap = false, style = Tokens.type.display)
+        Row {
             Text(
-                text = formatTime(context, now),
-                modifier = Modifier.fillMaxWidth(),
-                // Shrinks instead of wrapping when the font size is very large.
-                autoSize =
-                    TextAutoSize.StepBased(
-                        minFontSize = Tokens.type.body.fontSize,
-                        maxFontSize = Tokens.type.display.fontSize
-                    ),
+                text = face.minutes,
+                modifier = Modifier.alignByBaseline(),
+                color = Tokens.color.mutedText,
                 maxLines = 1,
+                softWrap = false,
                 style = Tokens.type.display
             )
-            Text(text = formatDate(locale, now), color = Tokens.color.mutedText, style = Tokens.type.heading)
+            face.period?.let { period ->
+                Text(
+                    text = period,
+                    modifier = Modifier.alignByBaseline().padding(start = Tokens.spacing.s),
+                    color = Tokens.color.mutedText,
+                    style = Tokens.type.heading
+                )
+            }
         }
+        Text(
+            text = date,
+            modifier = Modifier.padding(top = Tokens.spacing.m),
+            color = Tokens.color.text,
+            style = Tokens.type.heading
+        )
     }
 }
 

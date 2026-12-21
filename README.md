@@ -19,13 +19,13 @@ already use keeps working.
 | Home screen | Opens when you press Home and guides you through setup | Available |
 | Home pages and clock card | Swipeable pages that you can edit, with a saved layout | Available |
 | App drawer and search | Finds and opens any installed app | Available |
-| Wallpaper colors | Matches light and dark themes to your wallpaper on Android 12 and newer | Available |
-| Theme editor | Changes color, shape and density live | Planned |
-| Dock and gestures | Favorite apps within reach and one-handed gestures | Next |
+| Dock and gestures | Four apps within thumb reach; swipe up for all apps, down for the command bar | Available |
+| Sea glass theme | Calm light and dark colors with a large, thin clock | Available |
+| Theme editor | Changes color, shape and density live, and can follow the wallpaper colors | Next |
 | Work Modes | Deep Focus, Meetings, Commute and Off-duty change the whole phone | Planned |
 | Day Rail | Shows today's calendar as a timeline with a "now" marker | Planned |
 | Notification digest | Holds noise and lets important people through | Planned |
-| Command bar | Turns plain language into actions, on the device | Planned |
+| Command bar | Turns plain language into actions, on the device. Opens today with a preview | Planned |
 
 The [roadmap](docs/ROADMAP.md) lists the order and the test each step must pass.
 
@@ -70,14 +70,15 @@ same command on every push. See [testing](docs/TESTING.md) for details and the
 ## Project structure
 
 ```text
-app/            Entry point, home-screen registration and navigation
-core-data/      Installed apps and the saved home layout
-core-design/    Design tokens and theme shared by every screen
-feature-drawer/ App drawer and search
-feature-home/   Home pages, cards and setup
-build-logic/    Gradle rules shared by every module
-config/         Static analysis rules
-docs/           Vision, architecture, roadmap, testing, privacy and devlog
+app/             Entry point, home-screen registration and navigation
+core-data/       Installed apps, the dock and the saved home layout
+core-design/     Design tokens and theme shared by every screen
+feature-command/ Command bar (a preview for now)
+feature-drawer/  App drawer, search and dock options
+feature-home/    Home pages, clock, dock, gestures and setup
+build-logic/     Gradle rules shared by every module
+config/          Static analysis rules
+docs/            Vision, architecture, roadmap, testing, privacy and devlog
 ```
 
 The [architecture guide](docs/ARCHITECTURE.md) explains how the modules fit together.

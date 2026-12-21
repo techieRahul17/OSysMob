@@ -12,37 +12,46 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import com.osysmob.feature.command.CommandBarScreen
 import com.osysmob.feature.drawer.DrawerRoute
 import com.osysmob.feature.home.HomeRoute
 import com.osysmob.feature.home.OnHomePressed
 
-/** Switches between the home screen and the app drawer. */
+/** Switches between the home screen, the app drawer and the command bar. */
 @Composable
 internal fun Shell() {
-    var drawerOpen by rememberSaveable { mutableStateOf(false) }
+    var place by rememberSaveable { mutableStateOf(Place.HOME) }
     val savedState = rememberSaveableStateHolder()
+    val goHome = { place = Place.HOME }
 
-    OnHomePressed { drawerOpen = false }
+    OnHomePressed(goHome)
 
     AnimatedContent(
-        targetState = drawerOpen,
+        targetState = place,
         transitionSpec = {
-            // The drawer rises from the bottom, where its button is, and returns there.
-            if (targetState) {
-                slideInVertically { it / 2 } + fadeIn() togetherWith fadeOut()
-            } else {
-                fadeIn() togetherWith slideOutVertically { it / 2 } + fadeOut()
+            // Each place slides in from the side it lies on, so the motion matches the swipe that opened it.
+            when {
+                targetState == Place.DRAWER -> slideInVertically { it / 2 } + fadeIn() togetherWith fadeOut()
+                targetState == Place.COMMAND_BAR -> slideInVertically { -it / 2 } + fadeIn() togetherWith fadeOut()
+                initialState == Place.DRAWER -> fadeIn() togetherWith slideOutVertically { it / 2 } + fadeOut()
+                else -> fadeIn() togetherWith slideOutVertically { -it / 2 } + fadeOut()
             }
         },
-        label = "drawer"
-    ) { open ->
-        if (open) {
-            DrawerRoute(onClose = { drawerOpen = false })
-        } else {
-            // Closing the drawer returns to the page the user was on.
-            savedState.SaveableStateProvider("home") {
-                HomeRoute(onOpenDrawer = { drawerOpen = true })
-            }
+        label = "place"
+    ) { shown ->
+        when (shown) {
+            Place.DRAWER -> DrawerRoute(onClose = goHome)
+
+            Place.COMMAND_BAR -> CommandBarScreen(onClose = goHome)
+
+            // Closing the drawer or the command bar returns to the page the user was on.
+            Place.HOME ->
+                savedState.SaveableStateProvider("home") {
+                    HomeRoute(
+                        onOpenDrawer = { place = Place.DRAWER },
+                        onOpenCommandBar = { place = Place.COMMAND_BAR }
+                    )
+                }
         }
     }
 }

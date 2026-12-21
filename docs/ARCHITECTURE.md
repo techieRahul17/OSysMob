@@ -6,18 +6,20 @@ custom Android system image.
 ## Modules
 
 ```text
-app ──┬──> feature-home ────┬──> core-design
-      │                     │
-      └──> feature-drawer ──┴──> core-data
+app ──┬──> feature-home ─────┬──> core-design
+      ├──> feature-drawer ───┤
+      │                      └──> core-data
+      └──> feature-command ──────> core-design
 ```
 
 | Module | Owns |
 | --- | --- |
 | `app` | The single activity, switching between screens, the manifest entry that makes Android offer the app as a home screen, and the app icon |
-| `feature-home` | The home pages, their cards, editing, and the check for the default home app |
-| `feature-drawer` | The app drawer and search |
-| `core-data` | The list of installed apps, opening them, and the database with the home layout |
-| `core-design` | Design tokens and the theme that every screen uses |
+| `feature-home` | The home pages, their cards, the dock, editing, and the check for the default home app |
+| `feature-drawer` | The app drawer, search, and adding apps to the dock |
+| `feature-command` | The command bar. For now it only says what is coming |
+| `core-data` | The list of installed apps, opening them, and the database with the home layout and the dock |
+| `core-design` | Design tokens, the theme that every screen uses, and the shared swipe gesture |
 | `build-logic` | Gradle convention plugins, so SDK levels, Compose and quality checks are configured once |
 
 Three rules keep the modules independent:
@@ -72,6 +74,28 @@ Text(text, color = Tokens.color.mutedText, modifier = Modifier.padding(Tokens.sp
 - `./gradlew detekt` fails when a feature module uses `MaterialTheme`, `Color`, `dp` or `sp` directly.
 - Tests check that text has a contrast of at least 4.5 to 1, for the built-in and the wallpaper colors.
 
+## Visual identity
+
+- **Sea glass colors.** Cool, quiet teal-slate tones in light and dark. The accent marks only the main action on a
+  screen, such as the all apps button.
+- **One large element.** The clock: thin, tabular digits with hours and minutes on two lines. Everything else stays
+  small and calm.
+- **Built-in fonts.** The phone's own sans serif families, so the app needs no font downloads: thin for the clock,
+  medium for headings and condensed for app names.
+- **The thumb decides the layout.** The dock, the drawer search and the edit buttons sit at the bottom edge. Swipes work
+  anywhere on the screen.
+
+## Gestures
+
+`Modifier.verticalSwipe` in `core-design` reports a swipe up or down anywhere inside an element. A list inside
+scrolls first; only what it cannot use counts. Every gesture also has a button or a TalkBack action.
+
+| Where | Swipe up | Swipe down | Touch and hold |
+| --- | --- | --- | --- |
+| Home | All apps | Command bar | Edit the page; on a dock app, remove it |
+| All apps | Scrolls | Home, when at the top | Add to or remove from the dock |
+| Command bar | Home | Nothing | Nothing |
+
 ## Decisions
 
 | Decision | Reason |
@@ -80,13 +104,15 @@ Text(text, color = Tokens.color.mutedText, modifier = Modifier.padding(Tokens.sp
 | Block Back only when OSysMob is the default home app | Nothing is behind a home screen, but someone who is only trying the app must be able to leave. |
 | `singleTask` launch mode | Every press of Home returns to the same screen. |
 | Turn app backup off | Later versions will hold calendar and notification data that should stay on the phone. |
-| Follow the wallpaper colors by default | The phone should feel like the user's own. The theme editor will add a choice. |
+| Use OSysMob's own colors by default | A recognizable look. Following the wallpaper becomes a choice in the theme editor. |
 | Use Hilt for dependencies | Several features need the same app list, and tests can replace it. |
 | Ask to see only apps with a launcher icon | It covers everything a drawer needs without the "query all packages" permission. |
 | Read apps through `LauncherApps` | It is Android's service for home screens, and it includes work profile apps. |
 | Keep the search text in the drawer screen | It survives rotation and disappears when the drawer closes. |
 | Update the clock from Android's minute broadcast | Nothing runs between minutes, which saves battery, and changes to the time or time zone arrive the same way. |
 | Pressing Home returns to the first page | It gives the user one fixed place to start from. |
+| A dock slot the user never changed follows the default app | Choosing a new default phone or browser app in Android updates the dock too. |
+| Edit by touching and holding, not with a button | The home screen stays calm; TalkBack offers "Edit home" as an action. |
 | Add DataStore when a feature needs it | Unused libraries slow the build and hide what the app does. |
 | Compile against SDK 36 | Every library in use supports it. Compose 1.13 and newer need SDK 37, so move both together. |
 

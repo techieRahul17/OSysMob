@@ -6,8 +6,14 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.DeviceFontFamilyName
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 
 /** Every visual value of the shell. Changing one value here restyles all screens. */
 @Immutable
@@ -38,56 +44,72 @@ data class ColorTokens(
         val Light =
             ColorTokens(
                 isDark = false,
-                background = Color(0xFFF7F5F0),
-                text = Color(0xFF14213D),
-                mutedText = Color(0xFF4A5468),
-                card = Color(0xFFFFFFFF),
-                accent = Color(0xFF14213D),
-                onAccent = Color(0xFFF7F5F0),
-                outline = Color(0xFF6B7488)
+                // Sea glass: cool, quiet tones that leave the accent for the one main action.
+                background = Color(0xFFE6EDEE),
+                text = Color(0xFF0D2B30),
+                mutedText = Color(0xFF3F5A5E),
+                card = Color(0xFFF7FAFA),
+                accent = Color(0xFF0B6B68),
+                onAccent = Color(0xFFF7FAFA),
+                outline = Color(0xFF657F81)
             )
 
         val Dark =
             ColorTokens(
                 isDark = true,
-                background = Color(0xFF0D1526),
-                text = Color(0xFFF7F5F0),
-                mutedText = Color(0xFFB8C0D0),
-                card = Color(0xFF1B2740),
-                accent = Color(0xFFFCA311),
-                onAccent = Color(0xFF14213D),
-                outline = Color(0xFF8A94A8)
+                // The same sea at night.
+                background = Color(0xFF0E2226),
+                text = Color(0xFFE4F0EF),
+                mutedText = Color(0xFFA3BDBB),
+                card = Color(0xFF17343A),
+                accent = Color(0xFF7ED6C8),
+                onAccent = Color(0xFF0E2226),
+                outline = Color(0xFF7C9996)
             )
     }
 }
 
 @Immutable
 data class TypeTokens(
-    /** Large figures, such as the time on the clock card. */
-    val display: TextStyle = Defaults.displayLarge,
+    /** The time on the home screen: the one large element of the shell. */
+    val display: TextStyle =
+        TextStyle(
+            fontFamily = FontFamily.SansSerif,
+            fontWeight = FontWeight.Thin,
+            fontSize = 120.sp,
+            lineHeight = 112.sp,
+            letterSpacing = (-0.04).em,
+            // Digits of equal width, so the time does not shift when it changes.
+            fontFeatureSettings = "tnum"
+        ),
     /** The name of a screen. */
-    val title: TextStyle = Defaults.headlineMedium,
+    val title: TextStyle = Defaults.headlineMedium.tight(),
     /** The name of a card or section. */
-    val heading: TextStyle = Defaults.titleLarge,
+    val heading: TextStyle = Defaults.titleLarge.tight(),
     val body: TextStyle = Defaults.bodyLarge,
     /** Text on buttons. */
     val action: TextStyle = Defaults.titleMedium,
-    /** Short text under an icon. */
-    val label: TextStyle = Defaults.labelMedium
+    /** App names. Narrow letters keep long names on one line. */
+    val label: TextStyle =
+        Defaults.labelLarge.copy(fontFamily = FontFamily(Font(DeviceFontFamilyName("sans-serif-condensed"))))
 ) {
     private companion object {
         val Defaults = Typography()
+
+        fun TextStyle.tight() = copy(fontWeight = FontWeight.Medium, letterSpacing = (-0.01).em)
     }
 }
 
 @Immutable
 data class ShapeTokens(
     /** Cards and dialogs. */
-    val card: CornerBasedShape = RoundedCornerShape(12.dp),
+    val card: CornerBasedShape = RoundedCornerShape(24.dp),
     /** Items in a list or grid. */
     val item: CornerBasedShape = RoundedCornerShape(16.dp),
     /** Buttons and input fields. */
-    val control: CornerBasedShape = RoundedCornerShape(28.dp)
+    val control: CornerBasedShape = RoundedCornerShape(28.dp),
+    /** The dock and other panels at the edge of the screen. */
+    val panel: CornerBasedShape = RoundedCornerShape(32.dp)
 )
 
 /** Distances between elements, from smallest to largest. */
@@ -101,6 +123,10 @@ data class SizeTokens(
     val appIcon: Dp = 48.dp,
     /** A dot that stands for one home page. */
     val pageDot: Dp = 8.dp,
+    /** Thin outlines, such as an empty space in the dock. */
+    val line: Dp = 1.dp,
+    /** How far a finger must travel to count as a swipe. */
+    val swipe: Dp = 96.dp,
     /** The narrowest column in the app drawer at normal font size. */
     val appColumn: Dp = 80.dp
 )

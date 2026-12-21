@@ -29,7 +29,10 @@ import com.osysmob.core.data.layout.CardType
 import com.osysmob.core.data.layout.HomePage
 import com.osysmob.core.design.Tokens
 
-/** The swipeable pages. The first page also shows the setup card until this app is the home screen. */
+/**
+ * The swipeable pages. The first page also shows the setup card until this app is the home screen. Content is aligned
+ * to the left, like text on a page.
+ */
 @Composable
 internal fun HomePages(
     state: HomeUiState,
@@ -56,6 +59,13 @@ internal fun HomePages(
                 PageCards(page, editing, actions)
                 if (editing) {
                     PageEditor(page, canRemove = pages.size > 1, actions)
+                } else if (page.cards.isEmpty()) {
+                    // An empty page says how to fill it.
+                    Text(
+                        text = stringResource(R.string.home_empty_page),
+                        color = Tokens.color.mutedText,
+                        style = Tokens.type.body
+                    )
                 }
             }
         }
@@ -69,7 +79,7 @@ private fun PageCards(page: HomePage, editing: Boolean, actions: HomeActions) {
             CardType.CLOCK -> {
                 ClockCard()
                 if (editing) {
-                    EditButton(R.string.home_remove_clock) { actions.onRemoveCard(card.id) }
+                    EditButton(R.string.home_remove_clock) { actions.edit.onRemoveCard(card.id) }
                 }
             }
         }
@@ -79,10 +89,10 @@ private fun PageCards(page: HomePage, editing: Boolean, actions: HomeActions) {
 @Composable
 private fun PageEditor(page: HomePage, canRemove: Boolean, actions: HomeActions) {
     if (page.cards.none { it.type == CardType.CLOCK }) {
-        EditButton(R.string.home_add_clock) { actions.onAddCard(page.id, CardType.CLOCK) }
+        EditButton(R.string.home_add_clock) { actions.edit.onAddCard(page.id, CardType.CLOCK) }
     }
     if (canRemove) {
-        EditButton(R.string.home_remove_page) { actions.onRemovePage(page.id) }
+        EditButton(R.string.home_remove_page) { actions.edit.onRemovePage(page.id) }
     }
 }
 

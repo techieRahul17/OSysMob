@@ -60,16 +60,16 @@ class OSysMobThemeTest {
     }
 
     @Test
-    fun `uses the built-in colors when dynamic color is off`() {
-        compose.setContent { OSysMobTheme(darkTheme = true, dynamicColor = false) { ReadTheme() } }
+    fun `uses its own colors by default`() {
+        compose.setContent { OSysMobTheme(darkTheme = true) { ReadTheme() } }
         compose.waitForIdle()
 
         assertThat(color).isEqualTo(ColorTokens.Dark)
     }
 
     @Test
-    fun `follows the wallpaper on Android 12 and newer`() {
-        compose.setContent { OSysMobTheme(darkTheme = false) { ReadTheme() } }
+    fun `can follow the wallpaper on Android 12 and newer`() {
+        compose.setContent { OSysMobTheme(darkTheme = false, dynamicColor = true) { ReadTheme() } }
         compose.waitForIdle()
 
         val context = ApplicationProvider.getApplicationContext<Context>()
@@ -78,8 +78,8 @@ class OSysMobThemeTest {
 
     @Test
     @Config(sdk = [30])
-    fun `uses the built-in colors on Android 11`() {
-        compose.setContent { OSysMobTheme(darkTheme = false) { ReadTheme() } }
+    fun `uses its own colors on Android 11 even when asked to follow the wallpaper`() {
+        compose.setContent { OSysMobTheme(darkTheme = false, dynamicColor = true) { ReadTheme() } }
         compose.waitForIdle()
 
         assertThat(color).isEqualTo(ColorTokens.Light)

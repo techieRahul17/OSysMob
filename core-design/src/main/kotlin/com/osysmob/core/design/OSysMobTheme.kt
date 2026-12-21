@@ -40,12 +40,13 @@ object Tokens {
 /**
  * The look of the whole shell. Every screen must be drawn inside this theme.
  *
- * With [dynamicColor], the colors follow the wallpaper on Android 12 and newer. Older versions use the built-in colors.
+ * The shell uses its own sea glass colors. With [dynamicColor], the colors follow the wallpaper instead, on Android 12
+ * and newer.
  */
 @Composable
 fun OSysMobTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current

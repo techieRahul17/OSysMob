@@ -63,6 +63,22 @@ result is right, and write down what happened when it is not.
 - [ ] Set the largest font size: the time fits on one line.
 - [ ] Turn on TalkBack: the time and date are read together, and the dots as "Page 1 of 2".
 
+## Day 5: dock, gestures and new look
+
+- [ ] The dock shows your phone, messages, browser and camera apps, and each opens with one tap.
+- [ ] Touch and hold a dock app, choose **Remove from dock**: the space becomes empty and stays empty after a restart.
+- [ ] Tap the empty space: all apps opens. Touch and hold an app, choose **Add to dock**: it fills the space.
+- [ ] With four apps in the dock, adding a fifth says the dock is full.
+- [ ] Holding the phone in one hand, swipe up with your thumb anywhere: all apps opens.
+- [ ] In all apps, scroll down, then swipe down until the list is at the top: the home screen returns.
+- [ ] Swipe down on the home screen: the command bar preview opens. Swipe up or press Back: it closes.
+- [ ] Touch and hold an empty part of a page: editing starts. Back, **Done** and Home each end it.
+- [ ] The clock shows hours and minutes on two lines and changes every minute.
+- [ ] Check light mode, dark mode and the largest font size: everything is readable and nothing overlaps.
+- [ ] The search field in all apps sits at the bottom and stays above the keyboard.
+- [ ] With TalkBack, the home screen offers the actions **Edit home** and **Command bar**.
+- [ ] Your previous layout from Day 4 is still there after updating the app.
+
 ## After testing
 
 - [ ] `adb logcat -d -b crash` shows no crash from `com.osysmob`.

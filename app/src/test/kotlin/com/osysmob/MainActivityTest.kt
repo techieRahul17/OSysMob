@@ -7,12 +7,22 @@ import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.provider.Settings
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performCustomAccessibilityActionWithLabel
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -54,9 +64,12 @@ class MainActivityTest {
         assertThat(info.requestedPermissions.orEmpty().toList()).doesNotContain(Manifest.permission.INTERNET)
     }
 
+    @OptIn(ExperimentalTestApi::class)
     @Test
     fun `first start shows the saved layout with a clock`() {
-        compose.onNodeWithText("Edit home").performClick()
+        compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions))
+            .onFirst()
+            .performCustomAccessibilityActionWithLabel("Edit home")
 
         waitForText("Remove clock")
     }
@@ -71,7 +84,20 @@ class MainActivityTest {
         }
 
         compose.onNode(hasSetTextAction()).assertDoesNotExist()
-        compose.onNodeWithText("All apps").assertIsDisplayed()
+        compose.onNodeWithContentDescription("All apps").assertIsDisplayed()
+    }
+
+    @Test
+    fun `swiping up opens the drawer and swiping down the command bar`() {
+        compose.onRoot().performTouchInput { swipeUp() }
+        compose.onNode(hasSetTextAction()).assertIsDisplayed()
+
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onRoot().performTouchInput { swipeDown() }
+        compose.onNodeWithText("Type a command").assertIsDisplayed()
+
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithContentDescription("All apps").assertIsDisplayed()
     }
 
     @Test
@@ -80,7 +106,7 @@ class MainActivityTest {
 
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
 
-        compose.onNodeWithText("All apps").assertIsDisplayed()
+        compose.onNodeWithContentDescription("All apps").assertIsDisplayed()
         assertThat(compose.activity.isFinishing).isFalse()
     }
 
@@ -103,7 +129,7 @@ class MainActivityTest {
     }
 
     private fun openDrawer() {
-        compose.onNodeWithText("All apps").performClick()
+        compose.onNodeWithContentDescription("All apps").performClick()
         compose.onNode(hasSetTextAction()).assertIsDisplayed()
     }
 }

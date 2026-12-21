@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="command_hint">Type a command</string>
+    <string name="command_coming">The command bar arrives in a later update. You will type what you want, like “open calendar”, and OSysMob will do it on this phone.</string>
+    <string name="command_close">Close</string>
+</resources>
