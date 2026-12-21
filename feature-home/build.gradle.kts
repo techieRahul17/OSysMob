@@ -8,7 +8,9 @@ android {
 }
 
 dependencies {
+    implementation(projects.coreData)
     implementation(projects.coreDesign)
+    implementation(libs.androidx.core)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.hilt.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)

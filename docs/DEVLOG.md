@@ -2,6 +2,27 @@
 
 Newest entry first.
 
+## Day 4: home pages and clock card (21 December 2026)
+
+**Goal:** a layout that survives an app restart.
+
+**Built**
+
+- Swipeable home pages with dots that show the position
+- A clock card in the user's own time and date format
+- **Edit home**, which adds and removes pages and clocks
+- A Room database that saves every change at once
+
+**Decided**
+
+- Pressing Home returns to the first page. Closing the drawer returns to the page the user was on.
+- The clock listens to Android's minute broadcast instead of running a timer.
+- Moving cards and resizing them wait until there is more than one kind of card.
+
+**Still to check:** Days 1 to 4 in [PHONE_CHECKLIST.md](PHONE_CHECKLIST.md).
+
+**Next:** Day 5, the dock and gestures.
+
 ## Day 3: design tokens and dynamic color (21 December 2026)
 
 **Goal:** changing one token restyles every screen.

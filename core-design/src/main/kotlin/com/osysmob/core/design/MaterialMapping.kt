@@ -32,6 +32,7 @@ internal fun ColorTokens.toMaterial(): ColorScheme {
 }
 
 internal fun TypeTokens.toMaterial() = Typography(
+    displayLarge = display,
     headlineMedium = title,
     titleLarge = heading,
     titleMedium = action,

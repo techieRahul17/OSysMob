@@ -48,6 +48,21 @@ result is right, and write down what happened when it is not.
 - [ ] Compare the home screen and the drawer: background, text and button colors match.
 - [ ] Tap **All apps** and the search field near their edges: both react on the first tap.
 
+## Day 4: home pages and clock card
+
+- [ ] First start: the first page shows a card with the right time and date.
+- [ ] Watch the clock until the minute changes: the card changes with the status bar clock.
+- [ ] Switch between 12 and 24 hour time in Android's settings, then press Home: the card follows.
+- [ ] Tap **Edit home**, then **Add page**: the new page slides in and two dots appear.
+- [ ] Tap **Add clock** on the new page, then **Done**: the second page shows a clock.
+- [ ] Swipe between the pages: it feels smooth and the dots follow.
+- [ ] Go to the second page, open another app and press Home: the first page returns.
+- [ ] Go to the second page, open **All apps** and press Back: the second page is still there.
+- [ ] Restart the phone: both pages and their cards are still there.
+- [ ] Remove the second page: the first page stays, and it offers no **Remove page** button.
+- [ ] Set the largest font size: the time fits on one line.
+- [ ] Turn on TalkBack: the time and date are read together, and the dots as "Page 1 of 2".
+
 ## After testing
 
 - [ ] `adb logcat -d -b crash` shows no crash from `com.osysmob`.

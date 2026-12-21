@@ -3,7 +3,8 @@
 This statement describes the current version of OSysMob.
 
 - **Data collected:** none. There are no accounts, analytics, ads or crash reports.
-- **Data stored:** none.
+- **Data stored:** your home screen layout, which is the list of pages and cards. It stays on this phone and is left out
+  of backups and device transfers. Uninstalling OSysMob deletes it.
 - **Network:** OSysMob does not request Android's internet permission, so it cannot connect to a server. An automated
   test enforces this.
 - **What the app reads:**

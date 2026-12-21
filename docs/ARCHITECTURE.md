@@ -6,18 +6,17 @@ custom Android system image.
 ## Modules
 
 ```text
-app ──> feature-home ────> core-design
- │                             ^
- └────> feature-drawer ────────┤
-             └───────────> core-data
+app ──┬──> feature-home ────┬──> core-design
+      │                     │
+      └──> feature-drawer ──┴──> core-data
 ```
 
 | Module | Owns |
 | --- | --- |
 | `app` | The single activity, switching between screens, the manifest entry that makes Android offer the app as a home screen, and the app icon |
-| `feature-home` | The home screen, its state, and the check for the default home app |
+| `feature-home` | The home pages, their cards, editing, and the check for the default home app |
 | `feature-drawer` | The app drawer and search |
-| `core-data` | The list of installed apps, their icons, and opening them |
+| `core-data` | The list of installed apps, opening them, and the database with the home layout |
 | `core-design` | Design tokens and the theme that every screen uses |
 | `build-logic` | Gradle convention plugins, so SDK levels, Compose and quality checks are configured once |
 
@@ -37,9 +36,28 @@ Android ──> DefaultHome ──> HomeViewModel ──> HomeRoute ──> Home
                                   └────── refresh on resume      └──> opens the home app setting
 ```
 
+`HomeLayoutRepository` feeds `HomeViewModel` in the same way. Edits go back through the view model to the database, and
+the screen changes when the database reports the new layout.
+
 - `HomeScreen` only draws the state it receives, so tests and previews need no device.
 - `HomeRoute` connects that state to Android.
 - `DefaultHome` hides the system call behind an interface, so tests can replace it.
+
+## Saved data
+
+`core-data` owns one Room database, `osysmob.db`. Features see only its repositories, never the tables.
+
+- Every change is saved at once, so nothing is lost when Android stops the app.
+- A new installation starts with one page and a clock. This runs only when the database is created, so a removed clock
+  stays removed.
+- Each database version is exported to `core-data/schemas`. When the tables change, raise the version, add a migration
+  and test it against the exported file.
+
+## Add a card
+
+1. Add its name to `CardType`. Names are saved, so never rename or reuse one.
+2. Draw it in `PageCards` inside `HomeCardSurface`.
+3. Add its edit buttons in `PageCards` and `PageEditor`.
 
 ## Design tokens
 
@@ -67,7 +85,9 @@ Text(text, color = Tokens.color.mutedText, modifier = Modifier.padding(Tokens.sp
 | Ask to see only apps with a launcher icon | It covers everything a drawer needs without the "query all packages" permission. |
 | Read apps through `LauncherApps` | It is Android's service for home screens, and it includes work profile apps. |
 | Keep the search text in the drawer screen | It survives rotation and disappears when the drawer closes. |
-| Add Room and DataStore when a feature needs them | Unused libraries slow the build and hide what the app does. |
+| Update the clock from Android's minute broadcast | Nothing runs between minutes, which saves battery, and changes to the time or time zone arrive the same way. |
+| Pressing Home returns to the first page | It gives the user one fixed place to start from. |
+| Add DataStore when a feature needs it | Unused libraries slow the build and hide what the app does. |
 | Compile against SDK 36 | Every library in use supports it. Compose 1.13 and newer need SDK 37, so move both together. |
 
 ## Add a module

@@ -63,6 +63,8 @@ data class ColorTokens(
 
 @Immutable
 data class TypeTokens(
+    /** Large figures, such as the time on the clock card. */
+    val display: TextStyle = Defaults.displayLarge,
     /** The name of a screen. */
     val title: TextStyle = Defaults.headlineMedium,
     /** The name of a card or section. */
@@ -97,6 +99,8 @@ data class SizeTokens(
     /** The smallest size that is easy to tap. Do not go below 48 dp. */
     val touchTarget: Dp = 48.dp,
     val appIcon: Dp = 48.dp,
+    /** A dot that stands for one home page. */
+    val pageDot: Dp = 8.dp,
     /** The narrowest column in the app drawer at normal font size. */
     val appColumn: Dp = 80.dp
 )

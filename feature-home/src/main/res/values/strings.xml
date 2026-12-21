@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_title" translatable="false">OSysMob</string>
     <string name="home_setup_title">Make this your home screen</string>
     <string name="home_setup_body">Choose OSysMob in the next screen, and it opens every time you press Home. You can switch back at any time in Settings.</string>
     <string name="home_setup_action">Choose home app</string>
     <string name="home_open_drawer">All apps</string>
+    <string name="home_edit">Edit home</string>
+    <string name="home_done">Done</string>
+    <string name="home_add_page">Add page</string>
+    <string name="home_remove_page">Remove page</string>
+    <string name="home_add_clock">Add clock</string>
+    <string name="home_remove_clock">Remove clock</string>
+    <string name="home_page_position">Page %1$d of %2$d</string>
 </resources>

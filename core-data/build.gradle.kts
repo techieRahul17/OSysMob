@@ -1,6 +1,7 @@
 plugins {
     id("osysmob.android.library")
     id("osysmob.hilt")
+    id("osysmob.room")
 }
 
 android {

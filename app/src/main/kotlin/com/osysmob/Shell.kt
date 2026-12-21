@@ -1,8 +1,5 @@
 package com.osysmob
 
-import android.content.Intent
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -10,19 +7,20 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
-import androidx.core.util.Consumer
 import com.osysmob.feature.drawer.DrawerRoute
 import com.osysmob.feature.home.HomeRoute
+import com.osysmob.feature.home.OnHomePressed
 
 /** Switches between the home screen and the app drawer. */
 @Composable
 internal fun Shell() {
     var drawerOpen by rememberSaveable { mutableStateOf(false) }
+    val savedState = rememberSaveableStateHolder()
 
     OnHomePressed { drawerOpen = false }
 
@@ -41,18 +39,10 @@ internal fun Shell() {
         if (open) {
             DrawerRoute(onClose = { drawerOpen = false })
         } else {
-            HomeRoute(onOpenDrawer = { drawerOpen = true })
+            // Closing the drawer returns to the page the user was on.
+            savedState.SaveableStateProvider("home") {
+                HomeRoute(onOpenDrawer = { drawerOpen = true })
+            }
         }
-    }
-}
-
-/** Android sends a new intent to the running home screen each time the user presses Home. */
-@Composable
-private fun OnHomePressed(action: () -> Unit) {
-    val activity = LocalActivity.current as ComponentActivity
-    DisposableEffect(activity) {
-        val listener = Consumer<Intent> { action() }
-        activity.addOnNewIntentListener(listener)
-        onDispose { activity.removeOnNewIntentListener(listener) }
     }
 }

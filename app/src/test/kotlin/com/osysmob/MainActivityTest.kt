@@ -10,6 +10,7 @@ import android.provider.Settings
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -54,8 +55,10 @@ class MainActivityTest {
     }
 
     @Test
-    fun `first start shows the home screen`() {
-        compose.onNodeWithText("OSysMob").assertIsDisplayed()
+    fun `first start shows the saved layout with a clock`() {
+        compose.onNodeWithText("Edit home").performClick()
+
+        waitForText("Remove clock")
     }
 
     @Test
@@ -87,10 +90,16 @@ class MainActivityTest {
         shadowOf(packageManager).clearIntentFilterForActivity(ComponentName(context, MainActivity::class.java))
         compose.activityRule.scenario.recreate()
 
+        waitForText("Choose home app")
         compose.onNodeWithText("Choose home app").performClick()
 
         val started = shadowOf(compose.activity).nextStartedActivity
         assertThat(started.action).isEqualTo(Settings.ACTION_HOME_SETTINGS)
+    }
+
+    /** The layout is read from the database in the background. */
+    private fun waitForText(text: String) = compose.waitUntil(timeoutMillis = 10_000) {
+        compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
     }
 
     private fun openDrawer() {
