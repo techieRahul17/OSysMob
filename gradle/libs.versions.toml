@@ -15,11 +15,11 @@ detekt = "1.23.8"
 
 # AndroidX
 activity = "1.12.4"
-composeBom = "2026.06.01"
-core = "1.17.0"
-hiltCompose = "1.3.0"
+composeBom = "2026.12.00"
+core = "1.20.0"
+hiltCompose = "1.4.0"
 lifecycle = "2.10.0"
-room = "2.8.4"
+room = "2.8.5"
 
 # Kotlin
 coroutines = "1.10.2"
