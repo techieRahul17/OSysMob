@@ -9,7 +9,8 @@ custom Android system image.
 app ──┬──> feature-home ─────┬──> core-design
       ├──> feature-drawer ───┤
       │                      └──> core-data
-      └──> feature-command ──────> core-design
+      ├──> feature-command ──────> core-design
+      └──> feature-theme ─────> core-design and core-data
 ```
 
 | Module | Owns |
@@ -18,7 +19,8 @@ app ──┬──> feature-home ─────┬──> core-design
 | `feature-home` | The home pages, their cards, the dock, editing, and the check for the default home app |
 | `feature-drawer` | The app drawer, search, and adding apps to the dock |
 | `feature-command` | The command bar. For now it only says what is coming |
-| `core-data` | The list of installed apps, opening them, and the database with the home layout and the dock |
+| `feature-theme` | The theme editor, and `SavedTheme`, which draws the whole app with the saved choices |
+| `core-data` | The list of installed apps, opening them, the database with the home layout and the dock, and saved settings |
 | `core-design` | Design tokens, the theme that every screen uses, and the shared swipe gesture |
 | `build-logic` | Gradle convention plugins, so SDK levels, Compose and quality checks are configured once |
 
@@ -47,7 +49,8 @@ the screen changes when the database reports the new layout.
 
 ## Saved data
 
-`core-data` owns one Room database, `osysmob.db`. Features see only its repositories, never the tables.
+`core-data` owns one Room database, `osysmob.db`, for lists such as pages, cards and dock slots, and one DataStore file,
+`settings`, for single choices such as the theme. Features see only repositories, never the tables or keys.
 
 - Every change is saved at once, so nothing is lost when Android stops the app.
 - A new installation starts with one page and a clock. This runs only when the database is created, so a removed clock
@@ -85,6 +88,20 @@ Text(text, color = Tokens.color.mutedText, modifier = Modifier.padding(Tokens.sp
 - **The thumb decides the layout.** The dock, the drawer search and the edit buttons sit at the bottom edge. Swipes work
   anywhere on the screen.
 
+## Theme
+
+The user's choices are saved as plain names in `core-data` (`ThemeSettings`). `feature-theme` turns them into a
+`ThemeStyle` in `core-design`, which `OSysMobTheme` turns into tokens:
+
+```text
+ThemeSettings ──> toStyle() ──> ThemeStyle ──> OSysMobTheme ──> Tokens on every screen
+ (saved names)                   (design values)
+```
+
+`SavedTheme` wraps the whole app, so a change in the editor restyles every screen as soon as it is saved. To add an
+accent, add it to `Accents` and `AccentChoice`, map it in `toAccent()` and name it in the editor. The contrast test
+checks it automatically.
+
 ## Gestures
 
 `Modifier.verticalSwipe` in `core-design` reports a swipe up or down anywhere inside an element. A list inside
@@ -113,7 +130,8 @@ scrolls first; only what it cannot use counts. Every gesture also has a button o
 | Pressing Home returns to the first page | It gives the user one fixed place to start from. |
 | A dock slot the user never changed follows the default app | Choosing a new default phone or browser app in Android updates the dock too. |
 | Edit by touching and holding, not with a button | The home screen stays calm; TalkBack offers "Edit home" as an action. |
-| Add DataStore when a feature needs it | Unused libraries slow the build and hide what the app does. |
+| Keep single settings in DataStore and lists in Room | Each tool does what it is made for, and settings need no migrations. |
+| Offer named choices instead of free sliders | Every combination stays readable and tested, and choices survive design updates. |
 | Compile against SDK 36 | Every library in use supports it. Compose 1.13 and newer need SDK 37, so move both together. |
 
 ## Add a module

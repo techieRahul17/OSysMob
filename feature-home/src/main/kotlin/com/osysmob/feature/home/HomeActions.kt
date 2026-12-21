@@ -9,6 +9,7 @@ internal class HomeActions(
     val onChooseHomeApp: () -> Unit = {},
     val onOpenDrawer: () -> Unit = {},
     val onOpenCommandBar: () -> Unit = {},
+    val onOpenThemeEditor: () -> Unit = {},
     val dock: DockActions = DockActions(),
     val edit: EditActions = EditActions()
 )

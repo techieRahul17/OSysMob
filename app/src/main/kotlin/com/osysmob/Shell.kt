@@ -16,8 +16,9 @@ import com.osysmob.feature.command.CommandBarScreen
 import com.osysmob.feature.drawer.DrawerRoute
 import com.osysmob.feature.home.HomeRoute
 import com.osysmob.feature.home.OnHomePressed
+import com.osysmob.feature.theme.ThemeEditorRoute
 
-/** Switches between the home screen, the app drawer and the command bar. */
+/** Switches between the home screen, the app drawer, the command bar and the theme editor. */
 @Composable
 internal fun Shell() {
     var place by rememberSaveable { mutableStateOf(Place.HOME) }
@@ -33,6 +34,7 @@ internal fun Shell() {
             when {
                 targetState == Place.DRAWER -> slideInVertically { it / 2 } + fadeIn() togetherWith fadeOut()
                 targetState == Place.COMMAND_BAR -> slideInVertically { -it / 2 } + fadeIn() togetherWith fadeOut()
+                targetState == Place.THEME || initialState == Place.THEME -> fadeIn() togetherWith fadeOut()
                 initialState == Place.DRAWER -> fadeIn() togetherWith slideOutVertically { it / 2 } + fadeOut()
                 else -> fadeIn() togetherWith slideOutVertically { -it / 2 } + fadeOut()
             }
@@ -44,12 +46,15 @@ internal fun Shell() {
 
             Place.COMMAND_BAR -> CommandBarScreen(onClose = goHome)
 
+            Place.THEME -> ThemeEditorRoute(onClose = goHome)
+
             // Closing the drawer or the command bar returns to the page the user was on.
             Place.HOME ->
                 savedState.SaveableStateProvider("home") {
                     HomeRoute(
                         onOpenDrawer = { place = Place.DRAWER },
-                        onOpenCommandBar = { place = Place.COMMAND_BAR }
+                        onOpenCommandBar = { place = Place.COMMAND_BAR },
+                        onOpenThemeEditor = { place = Place.THEME }
                     )
                 }
         }

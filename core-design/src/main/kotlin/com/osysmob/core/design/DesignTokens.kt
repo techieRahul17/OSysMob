@@ -103,18 +103,42 @@ data class TypeTokens(
 @Immutable
 data class ShapeTokens(
     /** Cards and dialogs. */
-    val card: CornerBasedShape = RoundedCornerShape(24.dp),
+    val card: CornerBasedShape = RoundedCornerShape(CARD),
     /** Items in a list or grid. */
-    val item: CornerBasedShape = RoundedCornerShape(16.dp),
+    val item: CornerBasedShape = RoundedCornerShape(ITEM),
     /** Buttons and input fields. */
-    val control: CornerBasedShape = RoundedCornerShape(28.dp),
+    val control: CornerBasedShape = RoundedCornerShape(CONTROL),
     /** The dock and other panels at the edge of the screen. */
-    val panel: CornerBasedShape = RoundedCornerShape(32.dp)
-)
+    val panel: CornerBasedShape = RoundedCornerShape(PANEL)
+) {
+    companion object {
+        private val CARD = 24.dp
+        private val ITEM = 16.dp
+        private val CONTROL = 28.dp
+        private val PANEL = 32.dp
+
+        /** Every corner radius multiplied by [scale]. */
+        fun scaled(scale: Float) = ShapeTokens(
+            card = RoundedCornerShape(CARD * scale),
+            item = RoundedCornerShape(ITEM * scale),
+            control = RoundedCornerShape(CONTROL * scale),
+            panel = RoundedCornerShape(PANEL * scale)
+        )
+    }
+}
 
 /** Distances between elements, from smallest to largest. */
 @Immutable
-data class SpacingTokens(val xs: Dp = 4.dp, val s: Dp = 8.dp, val m: Dp = 16.dp, val l: Dp = 24.dp, val xl: Dp = 32.dp)
+data class SpacingTokens(
+    val xs: Dp = 4.dp,
+    val s: Dp = 8.dp,
+    val m: Dp = 16.dp,
+    val l: Dp = 24.dp,
+    val xl: Dp = 32.dp
+) {
+    /** Every distance multiplied by [scale]. */
+    fun scaled(scale: Float) = SpacingTokens(xs * scale, s * scale, m * scale, l * scale, xl * scale)
+}
 
 @Immutable
 data class SizeTokens(
@@ -125,6 +149,8 @@ data class SizeTokens(
     val pageDot: Dp = 8.dp,
     /** Thin outlines, such as an empty space in the dock. */
     val line: Dp = 1.dp,
+    /** The ring around a chosen option, such as the current accent. */
+    val ring: Dp = 3.dp,
     /** How far a finger must travel to count as a swipe. */
     val swipe: Dp = 96.dp,
     /** The narrowest column in the app drawer at normal font size. */

@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.osysmob.core.design.OSysMobTheme
+import com.osysmob.feature.theme.SavedTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 /** The single activity of the shell. Android opens it whenever the user presses Home. */
@@ -14,7 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            OSysMobTheme {
+            SavedTheme {
                 Shell()
             }
         }

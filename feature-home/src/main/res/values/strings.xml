@@ -13,6 +13,7 @@
     <string name="home_empty_page">Touch and hold to add a card to this page.</string>
     <string name="home_done">Done</string>
     <string name="home_add_page">Add page</string>
+    <string name="home_theme">Theme</string>
     <string name="home_remove_page">Remove page</string>
     <string name="home_add_clock">Add clock</string>
     <string name="home_remove_clock">Remove clock</string>

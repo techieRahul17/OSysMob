@@ -79,6 +79,19 @@ result is right, and write down what happened when it is not.
 - [ ] With TalkBack, the home screen offers the actions **Edit home** and **Command bar**.
 - [ ] Your previous layout from Day 4 is still there after updating the app.
 
+## Day 6: theme editor
+
+- [ ] Touch and hold a page, tap **Theme**: the theme editor opens.
+- [ ] Tap each accent: the sample button, and after **Done** the home screen, change color at once.
+- [ ] Try **Sharp**, **Soft** and **Round**: corners of the dock and buttons change at once.
+- [ ] Try **Compact**, **Comfortable** and **Spacious**: the space between elements changes, buttons stay easy to tap.
+- [ ] Restart the phone: your choices are still there.
+- [ ] Turn on **Wallpaper colors** (Android 12 or newer): colors follow the wallpaper, and the accents are greyed out.
+- [ ] Change the wallpaper with wallpaper colors on: OSysMob follows it.
+- [ ] Tap **Reset**: the sea glass look returns.
+- [ ] Check every accent in light and dark mode: all text is readable.
+- [ ] At the largest font size, every option can still be reached by scrolling.
+
 ## After testing
 
 - [ ] `adb logcat -d -b crash` shows no crash from `com.osysmob`.

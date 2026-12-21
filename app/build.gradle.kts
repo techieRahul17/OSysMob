@@ -19,5 +19,6 @@ dependencies {
     implementation(projects.featureCommand)
     implementation(projects.featureDrawer)
     implementation(projects.featureHome)
+    implementation(projects.featureTheme)
     implementation(libs.androidx.activity.compose)
 }

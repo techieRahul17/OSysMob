@@ -2,6 +2,7 @@ package com.osysmob.core.design
 
 import android.content.Context
 import android.os.Build
+import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -40,21 +41,24 @@ object Tokens {
 /**
  * The look of the whole shell. Every screen must be drawn inside this theme.
  *
- * The shell uses its own sea glass colors. With [dynamicColor], the colors follow the wallpaper instead, on Android 12
- * and newer.
+ * [style] holds the user's choices from the theme editor. By default the shell uses its own sea glass colors.
  */
 @Composable
 fun OSysMobTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
+    style: ThemeStyle = ThemeStyle(),
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
     // The configuration changes when the user picks a new wallpaper.
     val configuration = LocalConfiguration.current
     val tokens =
-        remember(context, configuration, darkTheme, dynamicColor) {
-            DesignTokens(color = colorTokens(context, darkTheme, dynamicColor))
+        remember(context, configuration, darkTheme, style) {
+            DesignTokens(
+                color = colorTokens(context, darkTheme, style),
+                shape = ShapeTokens.scaled(style.cornerScale),
+                spacing = SpacingTokens().scaled(style.spacingScale)
+            )
         }
     OSysMobTheme(tokens, content)
 }
@@ -72,8 +76,13 @@ fun OSysMobTheme(tokens: DesignTokens, content: @Composable () -> Unit) {
     }
 }
 
-private fun colorTokens(context: Context, darkTheme: Boolean, dynamicColor: Boolean): ColorTokens = when {
-    dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> wallpaperColorTokens(context, darkTheme)
-    darkTheme -> ColorTokens.Dark
-    else -> ColorTokens.Light
+/** True on Android 12 and newer, which can take colors from the wallpaper. */
+@get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+val canUseWallpaperColors: Boolean
+    get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+private fun colorTokens(context: Context, darkTheme: Boolean, style: ThemeStyle): ColorTokens = when {
+    style.wallpaperColors && canUseWallpaperColors -> wallpaperColorTokens(context, darkTheme)
+    darkTheme -> ColorTokens.Dark.withAccent(style.accent)
+    else -> ColorTokens.Light.withAccent(style.accent)
 }

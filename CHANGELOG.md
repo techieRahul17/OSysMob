@@ -13,6 +13,9 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - Swipe up anywhere for all apps, and down for a preview of the command bar.
 - Touch and hold a page to edit the home screen.
 
+- Theme editor: choose an accent, sharp, soft or round corners, and compact, comfortable or spacious spacing. Every
+  change shows at once on every screen and is saved. Wallpaper colors can be turned on here.
+
 ### Changed
 
 - New sea glass colors and a large, thin clock on two lines. Wallpaper colors move to the theme editor.

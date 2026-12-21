@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="theme_title">Theme</string>
+    <string name="theme_preview">Every change shows at once, here and on every screen.</string>
+    <string name="theme_preview_action">Sample button</string>
+    <string name="theme_accent">Accent color</string>
+    <string name="theme_accent_from_wallpaper">The accent comes from your wallpaper while wallpaper colors are on.</string>
+    <string name="theme_accent_sea_glass">Sea glass</string>
+    <string name="theme_accent_coral">Coral</string>
+    <string name="theme_accent_iris">Iris</string>
+    <string name="theme_accent_moss">Moss</string>
+    <string name="theme_accent_amber">Amber</string>
+    <string name="theme_corners">Corners</string>
+    <string name="theme_corners_sharp">Sharp</string>
+    <string name="theme_corners_soft">Soft</string>
+    <string name="theme_corners_round">Round</string>
+    <string name="theme_density">Spacing</string>
+    <string name="theme_density_compact">Compact</string>
+    <string name="theme_density_comfortable">Comfortable</string>
+    <string name="theme_density_spacious">Spacious</string>
+    <string name="theme_wallpaper">Wallpaper colors</string>
+    <string name="theme_wallpaper_body">Takes all colors from your wallpaper.</string>
+    <string name="theme_wallpaper_unavailable">Needs Android 12 or newer.</string>
+    <string name="theme_reset">Reset</string>
+    <string name="theme_done">Done</string>
+</resources>

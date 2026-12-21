@@ -69,7 +69,7 @@ class OSysMobThemeTest {
 
     @Test
     fun `can follow the wallpaper on Android 12 and newer`() {
-        compose.setContent { OSysMobTheme(darkTheme = false, dynamicColor = true) { ReadTheme() } }
+        compose.setContent { OSysMobTheme(darkTheme = false, ThemeStyle(wallpaperColors = true)) { ReadTheme() } }
         compose.waitForIdle()
 
         val context = ApplicationProvider.getApplicationContext<Context>()
@@ -79,10 +79,25 @@ class OSysMobThemeTest {
     @Test
     @Config(sdk = [30])
     fun `uses its own colors on Android 11 even when asked to follow the wallpaper`() {
-        compose.setContent { OSysMobTheme(darkTheme = false, dynamicColor = true) { ReadTheme() } }
+        compose.setContent { OSysMobTheme(darkTheme = false, ThemeStyle(wallpaperColors = true)) { ReadTheme() } }
         compose.waitForIdle()
 
         assertThat(color).isEqualTo(ColorTokens.Light)
+    }
+
+    @Test
+    fun `applies the chosen accent, corners and spacing`() {
+        var style by mutableStateOf(ThemeStyle())
+        compose.setContent { OSysMobTheme(darkTheme = true, style) { ReadTheme() } }
+        compose.waitForIdle()
+
+        style = ThemeStyle(accent = Accents.Coral, cornerScale = 0.5f, spacingScale = 1.5f)
+        compose.waitForIdle()
+
+        assertThat(color.accent).isEqualTo(Accents.Coral.dark)
+        assertThat(color.onAccent).isEqualTo(Accents.Coral.onDark)
+        assertThat(materialShapes.medium).isEqualTo(RoundedCornerShape(12.dp))
+        assertThat(spacing.m).isEqualTo(24.dp)
     }
 
     @Composable

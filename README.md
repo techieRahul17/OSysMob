@@ -21,8 +21,8 @@ already use keeps working.
 | App drawer and search | Finds and opens any installed app | Available |
 | Dock and gestures | Four apps within thumb reach; swipe up for all apps, down for the command bar | Available |
 | Sea glass theme | Calm light and dark colors with a large, thin clock | Available |
-| Theme editor | Changes color, shape and density live, and can follow the wallpaper colors | Next |
-| Work Modes | Deep Focus, Meetings, Commute and Off-duty change the whole phone | Planned |
+| Theme editor | Five accents, three corner styles, three spacings and wallpaper colors, live and saved | Available |
+| Work Modes | Deep Focus, Meetings, Commute and Off-duty change the whole phone | Next |
 | Day Rail | Shows today's calendar as a timeline with a "now" marker | Planned |
 | Notification digest | Holds noise and lets important people through | Planned |
 | Command bar | Turns plain language into actions, on the device. Opens today with a preview | Planned |
@@ -76,6 +76,7 @@ core-design/     Design tokens and theme shared by every screen
 feature-command/ Command bar (a preview for now)
 feature-drawer/  App drawer, search and dock options
 feature-home/    Home pages, clock, dock, gestures and setup
+feature-theme/   Theme editor and the saved theme
 build-logic/     Gradle rules shared by every module
 config/          Static analysis rules
 docs/            Vision, architecture, roadmap, testing, privacy and devlog

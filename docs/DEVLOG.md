@@ -2,6 +2,26 @@
 
 Newest entry first.
 
+## Day 6: theme editor (21 December 2026)
+
+**Goal:** theme changes that apply instantly and persist.
+
+**Built**
+
+- A theme editor with five accents, three corner styles, three spacings and wallpaper colors
+- `SavedTheme`, which draws the whole app with the saved choices and redraws it on every change
+- Theme choices saved with DataStore
+- A contrast test that checks every accent in light and dark
+
+**Decided**
+
+- Named choices instead of sliders, so every combination is tested to be readable.
+- The editor opens from editing the home screen, next to Add page.
+
+**Still to check:** Days 1 to 6 in [PHONE_CHECKLIST.md](PHONE_CHECKLIST.md).
+
+**Next:** Day 7, review and the first release, `v0.0.1`.
+
 ## Day 5: dock and gestures, new look (21 December 2026)
 
 **Goal:** gestures that work one-handed.

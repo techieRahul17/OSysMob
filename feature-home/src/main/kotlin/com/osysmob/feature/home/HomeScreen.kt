@@ -55,7 +55,7 @@ import kotlinx.coroutines.launch
 
 /** Connects the home screen to the saved layout and to Android. [HomeScreen] draws it. */
 @Composable
-fun HomeRoute(onOpenDrawer: () -> Unit, onOpenCommandBar: () -> Unit) {
+fun HomeRoute(onOpenDrawer: () -> Unit, onOpenCommandBar: () -> Unit, onOpenThemeEditor: () -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val viewModel = hiltViewModel<HomeViewModel>()
@@ -76,6 +76,7 @@ fun HomeRoute(onOpenDrawer: () -> Unit, onOpenCommandBar: () -> Unit) {
                 onChooseHomeApp = { context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) },
                 onOpenDrawer = onOpenDrawer,
                 onOpenCommandBar = onOpenCommandBar,
+                onOpenThemeEditor = onOpenThemeEditor,
                 dock =
                     DockActions(
                         onOpenApp = { app ->
@@ -137,7 +138,7 @@ internal fun HomeScreen(state: HomeUiState, actions: HomeActions, modifier: Modi
             PagesArea(state, editing, actions, onStartEditing = { editing = true }, modifier = Modifier.weight(1f))
             val bottom = Modifier.padding(start = Tokens.spacing.m, end = Tokens.spacing.m, bottom = Tokens.spacing.m)
             if (editing) {
-                EditBar(onAddPage = actions.edit.onAddPage, onDone = { editing = false }, modifier = bottom)
+                EditBar(actions, onDone = { editing = false }, modifier = bottom)
             } else {
                 Dock(
                     apps = state.dock ?: emptyList(),
@@ -182,18 +183,25 @@ private fun PagesArea(
 }
 
 @Composable
-private fun EditBar(onAddPage: () -> Unit, onDone: () -> Unit, modifier: Modifier = Modifier) {
+private fun EditBar(actions: HomeActions, onDone: () -> Unit, modifier: Modifier = Modifier) {
     Surface(modifier = modifier.fillMaxWidth(), shape = Tokens.shape.panel, color = Tokens.color.card) {
         Row(
             modifier = Modifier.padding(Tokens.spacing.s),
             horizontalArrangement = Arrangement.spacedBy(Tokens.spacing.s)
         ) {
             TextButton(
-                onClick = onAddPage,
+                onClick = actions.edit.onAddPage,
                 modifier = Modifier.weight(1f).heightIn(min = Tokens.size.touchTarget),
                 shape = Tokens.shape.control
             ) {
                 Text(stringResource(R.string.home_add_page))
+            }
+            TextButton(
+                onClick = actions.onOpenThemeEditor,
+                modifier = Modifier.weight(1f).heightIn(min = Tokens.size.touchTarget),
+                shape = Tokens.shape.control
+            ) {
+                Text(stringResource(R.string.home_theme))
             }
             Button(
                 onClick = onDone,

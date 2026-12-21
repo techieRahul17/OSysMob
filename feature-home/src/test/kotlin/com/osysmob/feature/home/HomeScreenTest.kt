@@ -156,6 +156,16 @@ class HomeScreenTest {
     }
 
     @Test
+    fun `editing offers the theme editor`() {
+        show()
+        startEditing()
+
+        compose.onNodeWithText("Theme").assertHeightIsAtLeast(48.dp).performClick()
+
+        assertThat(done).containsExactly("open theme editor")
+    }
+
+    @Test
     fun `editing can add and remove a clock`() {
         show()
         compose.onNodeWithText("Remove clock").assertDoesNotExist()
@@ -234,6 +244,7 @@ class HomeScreenTest {
                 onChooseHomeApp = { done += "choose home app" },
                 onOpenDrawer = { done += "open drawer" },
                 onOpenCommandBar = { done += "open command bar" },
+                onOpenThemeEditor = { done += "open theme editor" },
                 dock =
                     DockActions(
                         onOpenApp = { done += "open ${it.label}" },

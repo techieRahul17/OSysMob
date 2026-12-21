@@ -1,6 +1,10 @@
 package com.osysmob.core.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import com.osysmob.core.data.apps.AppRepository
 import com.osysmob.core.data.apps.SystemAppRepository
@@ -10,6 +14,8 @@ import com.osysmob.core.data.dock.DockRepository
 import com.osysmob.core.data.dock.RoomDockRepository
 import com.osysmob.core.data.layout.HomeLayoutRepository
 import com.osysmob.core.data.layout.RoomHomeLayoutRepository
+import com.osysmob.core.data.theme.DataStoreThemeRepository
+import com.osysmob.core.data.theme.ThemeRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -39,6 +45,9 @@ internal interface DataModule {
     fun dockRepository(implementation: RoomDockRepository): DockRepository
 
     @Binds
+    fun themeRepository(implementation: DataStoreThemeRepository): ThemeRepository
+
+    @Binds
     fun dockDefaults(implementation: AndroidDockDefaults): DockDefaults
 
     companion object {
@@ -52,5 +61,11 @@ internal interface DataModule {
             Room.databaseBuilder(context, OSysMobDatabase::class.java, OSysMobDatabase.FILE_NAME)
                 .addCallback(OSysMobDatabase.FirstLayout)
                 .build()
+
+        /** Small settings such as the theme. Kept apart from the database, which holds lists. */
+        @Provides
+        @Singleton
+        fun settings(@ApplicationContext context: Context): DataStore<Preferences> =
+            PreferenceDataStoreFactory.create(produceFile = { context.preferencesDataStoreFile("settings") })
     }
 }

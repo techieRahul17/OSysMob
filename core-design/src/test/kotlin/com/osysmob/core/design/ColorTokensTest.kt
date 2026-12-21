@@ -21,6 +21,20 @@ class ColorTokensTest {
     fun `dark colors are readable`() = assertReadable(ColorTokens.Dark)
 
     @Test
+    fun `every accent is readable in light and dark`() {
+        Accents.all.forEach { accent ->
+            assertReadable(ColorTokens.Light.withAccent(accent))
+            assertReadable(ColorTokens.Dark.withAccent(accent))
+        }
+    }
+
+    @Test
+    fun `the default accent is sea glass`() {
+        assertWithMessage("light").that(ColorTokens.Light.withAccent(Accents.SeaGlass)).isEqualTo(ColorTokens.Light)
+        assertWithMessage("dark").that(ColorTokens.Dark.withAccent(Accents.SeaGlass)).isEqualTo(ColorTokens.Dark)
+    }
+
+    @Test
     fun `light wallpaper colors are readable`() = assertReadable(wallpaperColorTokens(context, darkTheme = false))
 
     @Test
@@ -36,10 +50,10 @@ class ColorTokensTest {
         assertContrast("outline on background", outline, background, BORDER)
     }
 
-    private fun assertContrast(name: String, first: Color, second: Color, minimum: Float) {
+    private fun ColorTokens.assertContrast(name: String, first: Color, second: Color, minimum: Float) {
         val lighter = maxOf(first.luminance(), second.luminance())
         val darker = minOf(first.luminance(), second.luminance())
-        assertWithMessage(name).that((lighter + FLARE) / (darker + FLARE)).isAtLeast(minimum)
+        assertWithMessage("$name, accent $accent").that((lighter + FLARE) / (darker + FLARE)).isAtLeast(minimum)
     }
 
     private companion object {
