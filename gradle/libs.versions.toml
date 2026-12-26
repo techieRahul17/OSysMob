@@ -7,7 +7,7 @@ targetSdk = "36"
 # Build tools
 agp = "9.0.1"
 hilt = "2.59.2"
-kotlin = "2.3.20"
+kotlin = "2.5.0"
 ksp = "2.3.6"
 ktlintGradle = "14.2.0"
 ktlint = "1.8.0"
@@ -23,7 +23,7 @@ lifecycle = "2.10.0"
 room = "2.8.4"
 
 # Kotlin
-coroutines = "1.10.2"
+coroutines = "1.11.0"
 
 # Testing
 androidxTest = "1.7.0"
